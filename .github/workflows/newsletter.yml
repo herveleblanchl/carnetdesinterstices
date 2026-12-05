@@ -1,0 +1,32 @@
+name: Newsletter du Carnet
+
+on:
+  workflow_run:
+    workflows: ["Publier le site"]
+    types: [completed]
+  workflow_dispatch:           # bouton « Run workflow » pour lancer à la main
+
+permissions:
+  contents: read
+
+env:
+  TZ: Europe/Paris
+
+jobs:
+  newsletter:
+    # seulement si la publication du site a réussi
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Construire le site (pour lire le flux)
+        run: python3 outils/build.py "$PWD" /tmp/site
+      - name: Préparer la newsletter dans Brevo
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          # draft = brouillon à valider dans Brevo ; send = envoi automatique
+          NEWSLETTER_MODE: draft
+        run: python3 outils/envoyer_newsletter.py /tmp/site/feed.xml
