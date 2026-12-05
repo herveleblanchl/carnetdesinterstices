@@ -22,10 +22,12 @@ SITE = {
                 "les interstices du réel."),
     "author": "Hervé Leblanc",
     "contact_email": "",   # facultatif : adresse de contact affichée sur la page « À propos »
+    "newsletter_iframe": "https://daee9e65.sibforms.com/serve/MUIFAEe7GxnHHZTNVo9S-kRwx7SsH1UrFjlKYIa0Z3aW1WoHdQGfm8e6xOPy2TSoiqCEWoY8YM0A4GaAOtvPNMK0VxSdNqlsoYxKkHk-tm7xi-_1vudJkPeULWHYe1P9QriKRRG4wd3BaL2UyOjLB7T06W6lzccJ0I_HHX6f7pQxQheMKjggHKbOCVjSqMQuBT2O5f4obpsNF3KoDw==",   # formulaire Brevo (adresse « serve » du formulaire)
     "newsletter_action": "",   # URL de formulaire (Buttondown, Brevo, MailerLite...). Vide = bloc remplacé par LinkedIn + RSS
     "social": [
         ("LinkedIn", "https://www.linkedin.com/in/herve-leblanc-hl"),
         ("Bluesky", "https://bsky.app/profile/herveleblanc.bsky.social"),
+        ("X", "https://x.com/HerveLebla30497"),
         ("Facebook", "https://www.facebook.com/lblc.he/"),
         ("Instagram", "https://www.instagram.com/herve.leblanc.hl/"),
     ],
@@ -310,7 +312,7 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..
 
 def head(title, desc, path, base, og_image=None, article=False):
     full = SITE["name"] if not title else f"{title} — {SITE['name']}"
-    url = SITE["url"] + "/" + path
+    url = SITE["url"] + "/" + re.sub(r"index\.html$", "", path)
     img = f'<meta property="og:image" content="{E(og_image)}">' if og_image else ""
     return f"""<!doctype html>
 <html lang="fr">
@@ -357,6 +359,10 @@ def header(base, active=""):
 
 
 def follow_block(base, ident="abo"):
+    if SITE.get("newsletter_iframe"):
+        return f"""<div class="follow follow-brevo" id="{ident}">
+<iframe title="S’abonner à la newsletter du Carnet des interstices" src="{E(SITE['newsletter_iframe'])}" width="540" height="440" loading="lazy" style="display:block;width:100%;max-width:540px;border:0" scrolling="auto"></iframe>
+</div>"""
     if SITE["newsletter_action"]:
         return f"""<div class="follow" id="{ident}">
 <form action="{E(SITE['newsletter_action'])}" method="post">
@@ -400,11 +406,25 @@ def write(out, path, content):
         f.write(content)
 
 
-def plate(ex, cls="plate"):
+def is_local(src):
+    return not re.match(r"(https?:)?//|/|data:", src or "")
+
+
+def img_src(src, base):
+    """Image du dépôt (ex. images/photo.jpg) -> chemin relatif correct selon la page ; adresse externe inchangée."""
+    return base + src if is_local(src) else src
+
+
+def abs_src(src):
+    """Adresse complète (pour les aperçus sur les réseaux sociaux)."""
+    return SITE["url"] + "/" + src if is_local(src) else src
+
+
+def plate(ex, cls="plate", base=""):
     if not ex:
         return ""
     cap = f"<figcaption>{E(ex['caption'])}</figcaption>" if ex["caption"] else ""
-    return (f'<figure class="{cls}"><img src="{E(ex["src"])}" alt="{E(ex["alt"])}" loading="lazy" '
+    return (f'<figure class="{cls}"><img src="{E(img_src(ex["src"], base))}" alt="{E(ex["alt"])}" loading="lazy" '
             f'referrerpolicy="no-referrer">{cap}</figure>')
 
 
@@ -449,12 +469,15 @@ def card(p, base, with_ex=True):
 </article>"""
 
 
-def build(posts, pages, out):
+def build(posts, pages, out, root=None):
     if os.path.isdir(out):
         for n in os.listdir(out):
             fp = os.path.join(out, n)
             shutil.rmtree(fp) if os.path.isdir(fp) else os.remove(fp)
     os.makedirs(out, exist_ok=True)
+    if root and os.path.isdir(os.path.join(root, "images")):
+        shutil.copytree(os.path.join(root, "images"), os.path.join(out, "images"),
+                        ignore=shutil.ignore_patterns("*.txt", "*.md", ".*"))
     write(out, "style.css", CSS)
     write(out, "site.js", JS)
 
@@ -489,8 +512,8 @@ def build(posts, pages, out):
             nav_links += (f'<a class="pn pn-r" href="{b}{next_p["url"]}"><span>Suivant · {fdate(next_p["date"])} →</span>'
                           f'{E(next_p["title"])}</a>')
         sf = ""
-        body = p["body"]
-        html_ = head(p["title"], p["excerpt"], path, b, p["exergue"]["src"] if p["exergue"] else None, True)
+        body = re.sub(r'(<img [^>]*?src=")(?!https?:|//|/|data:)', lambda m: m.group(1) + b, p["body"])
+        html_ = head(p["title"], p["excerpt"], path, b, abs_src(p["exergue"]["src"]) if p["exergue"] else None, True)
         html_ += header(b, "cat")
         html_ += f"""<div class="wrap article-wrap">
 <p class="crumb"><a href="{b}">Accueil</a> › <a href="{b}{CAT_SLUG}/">Carnet d’inspiration</a></p>
@@ -498,7 +521,7 @@ def build(posts, pages, out):
 <article class="art-main">
 <p class="eyebrow">{fdate(p['date'])} · {mins} min de lecture</p>
 <h1 class="art-title">{E(p['title'])}</h1>
-{plate(p['exergue'])}
+{plate(p['exergue'], base=b)}
 <div class="prose">{body}</div>
 {follow_block(b, 'abo')}
 {share(p, b)}
@@ -577,7 +600,7 @@ def build(posts, pages, out):
     path = "index.html"
     b = ""
     top = posts[0]
-    h = head("", SITE["tagline"], path, b, top["exergue"]["src"] if top["exergue"] else None) + header(b, "home")
+    h = head("", SITE["tagline"], path, b, abs_src(top["exergue"]["src"]) if top["exergue"] else None) + header(b, "home")
     h += f"""<section class="wrap hero">
 <div class="hero-t">
 <p class="eyebrow">Philosophie · Management</p>
@@ -827,5 +850,5 @@ if __name__ == "__main__":
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(root, "site")
     today = datetime.date.fromisoformat(sys.argv[3]) if len(sys.argv) > 3 else datetime.date.today()
     posts, pages = load(root, today)
-    tl = build(posts, pages, out)
+    tl = build(posts, pages, out, root)
     print(f"{len(posts)} articles, {len(pages)} pages, {len(tl)} penseurs -> {out}")
