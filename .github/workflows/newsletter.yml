@@ -28,5 +28,5 @@ jobs:
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           # draft = brouillon à valider dans Brevo ; send = envoi automatique
-          NEWSLETTER_MODE: send
+          NEWSLETTER_MODE: draft
         run: python3 outils/envoyer_newsletter.py /tmp/site/feed.xml
