@@ -22,6 +22,7 @@ SITE = {
                 "les interstices du réel."),
     "author": "Hervé Leblanc",
     "contact_email": "",   # facultatif : adresse de contact affichée sur la page « À propos »
+    "newsletter_iframe": "https://daee9e65.sibforms.com/serve/MUIFAEe7GxnHHZTNVo9S-kRwx7SsH1UrFjlKYIa0Z3aW1WoHdQGfm8e6xOPy2TSoiqCEWoY8YM0A4GaAOtvPNMK0VxSdNqlsoYxKkHk-tm7xi-_1vudJkPeULWHYe1P9QriKRRG4wd3BaL2UyOjLB7T06W6lzccJ0I_HHX6f7pQxQheMKjggHKbOCVjSqMQuBT2O5f4obpsNF3KoDw==",   # formulaire Brevo (adresse « serve » du formulaire)
     "newsletter_action": "",   # URL de formulaire (Buttondown, Brevo, MailerLite...). Vide = bloc remplacé par LinkedIn + RSS
     "social": [
         ("LinkedIn", "https://www.linkedin.com/in/herve-leblanc-hl"),
@@ -358,6 +359,10 @@ def header(base, active=""):
 
 
 def follow_block(base, ident="abo"):
+    if SITE.get("newsletter_iframe"):
+        return f"""<div class="follow follow-brevo" id="{ident}">
+<iframe title="S’abonner à la newsletter du Carnet des interstices" src="{E(SITE['newsletter_iframe'])}" width="540" height="440" loading="lazy" style="display:block;width:100%;max-width:540px;border:0" scrolling="auto"></iframe>
+</div>"""
     if SITE["newsletter_action"]:
         return f"""<div class="follow" id="{ident}">
 <form action="{E(SITE['newsletter_action'])}" method="post">
