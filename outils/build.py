@@ -27,7 +27,6 @@ SITE = {
     "social": [
         ("LinkedIn", "https://www.linkedin.com/in/herve-leblanc-hl"),
         ("Bluesky", "https://bsky.app/profile/herveleblanc.bsky.social"),
-        ("X", "https://x.com/HerveLebla30497"),
         ("Facebook", "https://www.facebook.com/lblc.he/"),
         ("Instagram", "https://www.instagram.com/herve.leblanc.hl/"),
     ],
