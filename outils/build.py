@@ -48,7 +48,7 @@ THINKERS = [  # (nom affiche, motif)
     ("Spinoza", r"\bSpinoza\b"), ("Martha Nussbaum", r"\bNussbaum\b"), ("Karl Marx", r"\bMarx\b"),
     ("Emmanuel Kant", r"\bKant\b"), ("Georg Simmel", r"\bSimmel\b"),
     ("Deci & Ryan", r"\bDeci\b"), ("Chris Argyris", r"\bArgyris\b"), ("Karl Weick", r"\bWeick\b"),
-    ("Byung-Chul Han", r"\bByung-Chul Han\b"), ("John Dewey", r"\bDewey\b"),
+    ("Byung-Chul Han", r"\bByung-Chul Han\b"), ("John Dewey", r"\bDewey\b"), ("Crozier & Friedberg", r"\bCrozier\b|\bFriedberg\b"), ("Renaud Sainsaulieu", r"\bSainsaulieu\b"),
     ("Albert Camus", r"\bCamus\b"), ("Pierre Bourdieu", r"\bBourdieu\b"), ("Hegel", r"\bHegel\b"),
     ("Erving Goffman", r"\bGoffman\b"), ("Søren Kierkegaard", r"\bKierkegaard\b"),
     ("Émile Durkheim", r"\bDurkheim\b"), ("Herbert Marcuse", r"\bMarcuse\b"),
