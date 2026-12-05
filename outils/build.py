@@ -360,8 +360,18 @@ def header(base, active=""):
 
 def follow_block(base, ident="abo"):
     if SITE.get("newsletter_iframe"):
-        return f"""<div class="follow follow-brevo" id="{ident}">
-<iframe title="S’abonner à la newsletter du Carnet des interstices" src="{E(SITE['newsletter_iframe'])}" width="540" height="440" loading="lazy" style="display:block;width:100%;max-width:540px;border:0" scrolling="auto"></iframe>
+        ep = E(SITE["newsletter_iframe"])
+        li = SITE["social"][0][1]
+        return f"""<div class="follow" id="{ident}">
+<form action="{ep}" method="post" data-nl data-alt="{ep}">
+<label for="{ident}-mail">Restez informé(e) de mes derniers articles et ne manquez rien !</label>
+<div class="row"><input id="{ident}-mail" name="EMAIL" type="email" required autocomplete="email" placeholder="Votre adresse e-mail"><button type="submit">Abonnez-vous</button></div>
+<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<input type="hidden" name="locale" value="fr">
+<p class="nl-msg" role="status" aria-live="polite"></p>
+<p class="nl-note">Un e-mail par nouvel article. Désinscription possible à tout moment.</p>
+</form>
+<p class="follow-l"><a href="{E(li)}">LinkedIn</a> · <a href="{base}feed.xml">Flux RSS</a></p>
 </div>"""
     if SITE["newsletter_action"]:
         return f"""<div class="follow" id="{ident}">
@@ -695,6 +705,7 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 .follow{margin-top:48px;max-width:520px}
 .follow label,.follow-t{display:block;margin:0 0 12px;font-size:17px;font-style:italic;color:var(--muted)}
 .follow-l{margin:0;font-family:var(--ui);font-size:15px}
+.follow-brevo{}.follow form{position:relative}.follow .nl-msg{margin:12px 0 0;font-family:var(--ui);font-size:15px;color:var(--ink)}.follow .nl-msg:empty{display:none}.follow .nl-note{margin:10px 0 18px;font-family:var(--ui);font-size:13px;color:var(--muted)}
 .follow .row{display:flex;flex-wrap:wrap;gap:8px}
 .follow input{flex:1 1 240px;min-width:0;min-height:48px;padding:0 16px;border:1px solid var(--ink);border-radius:0;background:#FBF9F4;color:var(--ink);font-family:var(--ui);font-size:15px}
 .follow button,.btn{min-height:48px;padding:0 24px;border:1px solid var(--ink);border-radius:0;background:var(--ink);color:var(--paper);font-family:var(--ui);font-size:15px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
@@ -825,6 +836,21 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 """
 
 JS = r"""(function(){
+[].forEach.call(document.querySelectorAll('form[data-nl]'),function(f){
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var msg=f.querySelector('.nl-msg'),mail=f.querySelector('input[name=EMAIL]');
+  msg.textContent='Envoi en cours…';
+  fetch(f.action,{method:'POST',body:new FormData(f),mode:'no-cors'}).then(function(){
+   msg.textContent='Merci ! Un e-mail de confirmation vient de vous être envoyé : cliquez sur le lien qu’il contient pour finaliser votre inscription.';
+   mail.value='';
+  }).catch(function(){
+   msg.innerHTML='Un problème est survenu. <a href="'+f.getAttribute('data-alt')+'">Ouvrir le formulaire d’inscription</a>.';
+  });
+ });
+});
+})();
+(function(){
 var q=document.getElementById('q');if(!q)return;
 var items=[].slice.call(document.querySelectorAll('[data-s]'));
 var years=[].slice.call(document.querySelectorAll('.year'));
