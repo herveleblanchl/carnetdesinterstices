@@ -661,8 +661,13 @@ def build(posts, pages, out, root=None):
         items += (f"<item><title>{E(p['title'])}</title><link>{SITE['url']}/{p['url']}</link>"
                   f"<guid>{SITE['url']}/{p['url']}</guid><pubDate>{p['date'].strftime('%a, %d %b %Y %H:%M:%S +0100')}</pubDate>"
                   f"<description>{E(p['excerpt'])}</description></item>")
-    write(out, "feed.xml", f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{E(SITE["name"])}</title>'
-          f'<link>{SITE["url"]}/</link><description>{E(SITE["tagline"])}</description><language>fr-FR</language>{items}</channel></rss>')
+    last = posts[0]["date"].strftime('%a, %d %b %Y %H:%M:%S +0100') if posts else ""
+    write(out, "feed.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
+          '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n'
+          f'<title>{E(SITE["name"])}</title>\n<link>{SITE["url"]}/</link>\n'
+          f'<atom:link href="{SITE["url"]}/feed.xml" rel="self" type="application/rss+xml"/>\n'
+          f'<description>{E(SITE["tagline"])}</description>\n<language>fr-FR</language>\n'
+          f'<lastBuildDate>{last}</lastBuildDate>\n' + items.replace("</item>", "</item>\n") + '</channel>\n</rss>\n')
     urls = [""] + [p["url"] for p in posts] + [pg["url"] for s, pg in pages.items() if s in [x for x, _ in PAGES_NAV]] \
         + [CAT_SLUG + "/", "penseurs/"] + [f"penseurs/{slugify(n)}/" for n, _ in tlist]
     write(out, "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
