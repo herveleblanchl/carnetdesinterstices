@@ -2,7 +2,7 @@
 titre: Un monde nouveau : on en rêvait tous
 date: 2026-01-06 07:00
 slug: un-monde-nouveau-on-en-revait-tous
-exergue: http://carnetdesinterstices.wordpress.com/wp-content/uploads/2026/01/cce32-30.phiedra7cspain2cmadrid7c2013.webp
+exergue: https://arrestedmotion.com/wp-content/uploads/2014/05/pejac12.jpg
 exergue_legende: "Phiedra" - PEJAC
 exergue_alt: Phiedra 
 ---
