@@ -2,7 +2,7 @@
 titre: L’approche processus : ce que révèlent les interstices
 date: 2025-11-20 07:00
 slug: lapproche-processus-ce-que-revelent-les-interstices
-exergue: http://carnetdesinterstices.wordpress.com/wp-content/uploads/2025/11/f66d0-image-asset.webp
+exergue: https://www.street-artwork.com/media/cache/artwork_large/uploads/document/crop-20076-6ad514128b566-6ad51412921d1269639702.jpg
 exergue_legende: "Mural" - FELIPE PANTONE
 exergue_alt: Felipe Pantone — 1XMURALS
 ---
