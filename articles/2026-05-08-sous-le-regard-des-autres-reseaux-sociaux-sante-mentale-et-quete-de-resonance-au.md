@@ -35,8 +35,6 @@ C’est peut-être ici que le management retrouve une responsabilité nouvelle :
 
 ---
 
----
-
 ## La visibilité de soi : une lecture philosophique et sociologique des nouvelles formes de présence au monde
 
 Ce qui se transforme aujourd’hui avec les réseaux sociaux ne relève pas uniquement des outils de communication. Ce qui change plus profondément, c’est la manière dont l’individu entre en relation avec lui-même à travers le regard des autres. Nous assistons moins à une révolution technologique qu’à une modification des médiations sociales par lesquelles l’existence devient visible, reconnue et parfois évaluée.
