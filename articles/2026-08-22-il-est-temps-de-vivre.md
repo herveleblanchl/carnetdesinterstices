@@ -2,7 +2,7 @@
 titre: Il est temps de vivre
 date: 2026-08-22 07:00
 slug: il-est-temps-de-vivre
-exergue: http://carnetdesinterstices.wordpress.com/wp-content/uploads/2026/08/44508-blownaway1b-blog.webp
+exergue: https://images.squarespace-cdn.com/content/v1/592db357a5790a341db6b30a/1605628124127-ZNO5ZNKRW0K8JTKKBMOF/Blown+Away+1b+-+blog.jpg
 exergue_legende: SLINKACHU
 exergue_alt: Slinkachu
 ---
