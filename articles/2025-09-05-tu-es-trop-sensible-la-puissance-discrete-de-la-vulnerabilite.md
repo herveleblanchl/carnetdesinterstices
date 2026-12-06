@@ -2,7 +2,7 @@
 titre: "Tu es trop sensible" : la puissance discrète de la vulnérabilité
 date: 2025-09-05 16:13
 slug: tu-es-trop-sensible-la-puissance-discrete-de-la-vulnerabilite
-exergue: https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Estamos_Todos_Los_Que_Cabemos.jpg/1200px-Estamos_Todos_Los_Que_Cabemos.jpg
+exergue: https://ilgorgo.com/wp-content/uploads/2015/10/faith47-new-mural-in-new-york-00.jpg
 exergue_alt: Faith47 - Wikipedia
 ---
 
