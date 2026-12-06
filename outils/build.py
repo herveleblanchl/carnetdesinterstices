@@ -520,6 +520,29 @@ def card(p, base, with_ex=True):
 </article>"""
 
 
+LOGO_COLORS = ["#1C1B18", "#E3DCCB", "#7A2E22", "#1C1B18", "#E3DCCB", "#1C1B18", "#E3DCCB", "#1C1B18"]
+LOGO_BLOCKS = [(0, 0, 200, 240), (216, 0, 224, 150), (216, 166, 104, 74), (336, 166, 104, 74),
+               (0, 256, 120, 264), (136, 256, 304, 120), (136, 392, 150, 128), (302, 392, 138, 128)]
+
+
+def mosaic(posts, base=""):
+    """Le logo en blocs, dont chaque bloc est l'œuvre d'un article récent."""
+    tiles = []
+    k = 0
+    for p in posts:
+        if not p["exergue"] or k >= len(LOGO_BLOCKS):
+            continue
+        x, y, w, h = LOGO_BLOCKS[k]
+        ex = p["exergue"]
+        tiles.append(
+            f'<a class="mo" style="left:{x/440*100:.3f}%;top:{y/520*100:.3f}%;width:{w/440*100:.3f}%;height:{h/520*100:.3f}%" '
+            f'href="{base}{p["url"]}" title="{E(p["title"])}">'
+            f'<img src="{E(img_src(ex["src"], base))}" alt="{E(ex["alt"])}" loading="lazy">'
+            f'<span class="mo-c">{E(short(p["title"], 70))}</span></a>')
+        k += 1
+    return '<div class="mosaic" role="group" aria-label="Les œuvres des derniers articles">' + "".join(tiles) + "</div>"
+
+
 def build(posts, pages, out, root=None):
     if os.path.isdir(out):
         for n in os.listdir(out):
@@ -663,11 +686,7 @@ def build(posts, pages, out, root=None):
 <h1>Un espace rare où philosophie et management se rencontrent, où les évidences se confrontent et où le sens se cherche dans les <em>interstices du réel</em>.</h1>
 {follow_block(b, 'abo')}
 </div>
-<div class="hero-art"><svg viewBox="0 0 440 520" role="img" aria-label="Composition de blocs séparés par de fins interstices">
-<rect x="0" y="0" width="200" height="240" fill="#1C1B18"/><rect x="216" y="0" width="224" height="150" fill="#E3DCCB"/>
-<rect x="216" y="166" width="104" height="74" fill="#7A2E22"/><rect x="336" y="166" width="104" height="74" fill="#1C1B18"/>
-<rect x="0" y="256" width="120" height="264" fill="#E3DCCB"/><rect x="136" y="256" width="304" height="120" fill="#1C1B18"/>
-<rect x="136" y="392" width="150" height="128" fill="#E3DCCB"/><rect x="302" y="392" width="138" height="128" fill="#1C1B18"/></svg>
+<div class="hero-art">{mosaic(posts, b)}
 <p>L’interstice : ce qui n’est pas complètement disponible.</p></div>
 </section>
 <section class="feature"><div class="wrap">
@@ -751,6 +770,14 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 .hero h1{margin:0;font-family:var(--display);font-weight:400;font-size:48px;line-height:1.14;letter-spacing:-.015em}
 .hero h1 em{color:var(--accent)}
 .hero-art{flex:0 1 400px;min-width:260px}
+.mosaic{position:relative;width:100%;aspect-ratio:440/520}
+.mo{position:absolute;display:block;overflow:hidden;background:#D9D1BD}
+.mo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.mo:hover img,.mo:focus-visible img{transform:scale(1.06)}
+.mo-c{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(to top,rgba(28,27,24,.85),rgba(28,27,24,0));color:#F3EFE6;font-family:var(--display);font-size:13px;line-height:1.25;opacity:0;transition:opacity .25s}
+.mo:hover .mo-c,.mo:focus-visible .mo-c{opacity:1}
+.mo:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:700px){.mo-c{display:none}}
 .hero-art svg{display:block;width:100%;height:auto}
 .hero-art p{margin:16px 0 0;font-size:15px;font-style:italic;color:var(--muted)}
 .follow{margin-top:48px;max-width:520px}
