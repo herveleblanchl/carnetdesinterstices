@@ -3,7 +3,7 @@ titre: Faut-il un sens au travail ?
 date: 2025-09-05 14:19
 slug: faut-il-un-sens-au-travail
 exergue: https://carnetdesinterstices.wordpress.com/wp-content/uploads/2025/09/ob_cf2e31_ford-rivera-2.jpg?w=1024
-exergue_legende: "Detroit Industry" Diego Rivera
+
 ---
 
 "Redonner du sens au travail" : cette injonction envahit nos discours contemporains, des colloques de management aux tribunes philosophiques. Comme si le travail avait perdu une essence fondamentale qu’il suffirait de réveiller par une mission d’entreprise, une raison d’être, une charte inspirante. Mais à force de répéter cette phrase comme une évidence, n’avons-nous pas cessé de poser la véritable question : faut-il, au fond, qu’il y ait un sens au travail ?
