@@ -2,7 +2,7 @@
 titre: La colère : moteur ou entrave de l’action humaine ?
 date: 2025-10-23 07:00
 slug: la-colere-moteur-ou-entrave-de-laction-humaine
-exergue: https://upload.wikimedia.org/wikipedia/commons/c/cb/West_bank.png
+exergue: https://i0.wp.com/blog.artsper.com/wp-content/uploads/2026/08/banksy_lanceur_de_fleur.webp?fit=1080%2C554&ssl=1
 exergue_legende: "Flower Thrower" - BANKSY
 exergue_alt: Flower Thrower - Wikipedia
 ---
