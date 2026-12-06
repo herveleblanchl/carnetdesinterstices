@@ -2,7 +2,7 @@
 titre: Quand le soin se retourne : l’institution au détriment de l’humain
 date: 2025-09-11 07:00
 slug: quand-le-soin-se-retourne-linstitution-au-detriment-de-lhumain
-exergue: https://i0.wp.com/www.urbanitewebzine.com/wp-content/uploads/2017/06/Seth-for-Unicef-Ukraine-and-Mural-Social-Club-Per-aspera-ad-astra-1.jpg
+exergue: https://streetartunitedstates.com///wp-content/uploads/2017/06/Per-Aspera-Ad-Astra-By-Seth-in-Ukraine-1024x833.jpg
 exergue_legende: "Mural Social Club" Seth Globepainter
 exergue_alt: Seth Globepainter kicks off new Season of Mural Social Club — Urbanite
 ---
