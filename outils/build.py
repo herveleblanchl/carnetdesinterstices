@@ -363,6 +363,7 @@ def header(base, active=""):
     return f"""<header class="site-header">
 <div class="wrap header-in">
 <a class="brand" href="{base}"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="0" y="0" width="12" height="28" fill="currentColor"/><rect x="16" y="0" width="12" height="12" fill="var(--accent)"/><rect x="16" y="16" width="12" height="12" fill="currentColor"/></svg><span>{E(SITE['name'])}</span></a>
+<input type="checkbox" id="mn" class="menu-chk" aria-label="Ouvrir le menu"><label for="mn" class="menu-btn">Menu</label>
 <nav class="main-nav" aria-label="Navigation principale">{''.join(nav)}<a class="btn-nav" href="{base}{CAT_SLUG}/#recherche">Rechercher</a></nav>
 </div>
 </header>
@@ -912,9 +913,26 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 .foot-in nav{flex:0 1 220px;display:flex;flex-direction:column;font-family:var(--ui);font-size:14px}
 .foot-in nav a{color:var(--ink);text-decoration:none;padding:10px 0}.foot-in nav a:hover{color:var(--accent)}
 .foot-line{border-top:1px solid var(--rule);font-family:var(--ui);font-size:12px;color:var(--muted);padding:20px 0}
+.menu-chk,.menu-btn{display:none}
 @media (max-width:720px){
 .wrap{padding-left:20px;padding-right:20px}
-.hero{padding-top:40px;padding-bottom:56px;gap:36px}.hero h1{font-size:34px}
+.header-in{padding-top:14px;padding-bottom:14px;gap:0 16px}
+.menu-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);font-family:var(--ui);font-size:15px;font-weight:500;cursor:pointer;color:var(--ink)}
+.menu-chk{position:absolute;opacity:0;width:1px;height:1px;display:block}
+.menu-chk:focus-visible+.menu-btn{outline:3px solid var(--accent);outline-offset:2px}
+.menu-chk:checked+.menu-btn{background:var(--ink);color:var(--paper)}
+.main-nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;margin-top:8px;border-top:1px solid var(--rule)}
+.menu-chk:checked~.main-nav{display:flex}
+.main-nav a{padding:14px 0;border-bottom:1px solid var(--rule)}
+.main-nav a[aria-current=page]{color:var(--accent);border-bottom-color:var(--rule)}
+.main-nav .btn-nav{margin-top:14px;justify-content:center;border-bottom:0}
+.hero{flex-direction:column;align-items:stretch;flex-wrap:nowrap;padding-top:28px;padding-bottom:48px;gap:0}
+.hero-t{display:contents}
+.hero .eyebrow{order:1;margin:0 0 12px}.hero h1{order:2;font-size:27px;line-height:1.2;margin:0 0 24px}
+.hero-art{order:3;flex:none;min-width:0;margin:0 0 28px}.hero-art p{font-size:13px;margin-top:10px}
+.hero .follow{order:4;margin-top:0}
+.follow .row{flex-wrap:nowrap}.follow input{flex:1 1 auto;min-width:0;padding:0 12px}.follow button{padding:0 16px;flex:none}
+.follow-t,.follow label{font-size:16px}
 .feat-txt h2{font-size:32px}.art-title{font-size:36px}.prose{font-size:19px}.prose h2{font-size:28px}
 .prose blockquote{font-size:22px}.feature .wrap{padding-top:48px;padding-bottom:48px}.feat-grid{gap:32px}
 .enter .wrap,.thinkers{padding-top:56px;padding-bottom:56px}.latest{padding-top:56px}.pn-r{text-align:left}
