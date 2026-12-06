@@ -2,7 +2,7 @@
 titre: Le poids du parfait : quand le bonheur devient une entreprise
 date: 2025-10-12 09:48
 slug: le-poids-du-parfait-quand-le-bonheur-devient-une-entreprise
-exergue: https://banksyexplained.com/wp-content/uploads/2021/06/FOLLOW-YOUR-DREAMS-CANCELLED-2010-2.jpg
+exergue: https://banksyexplained.com/images/murals/follow-your-dreams-cancelled-2010/FOLLOW-YOUR-DREAMS-CANCELLED-2010-2.jpg
 exergue_legende: "Follow Your Dreams - Cancelled" - BANKSY
 exergue_alt: Follow Your Dreams - Cancelled, 2010 - Banksy Explained
 ---
