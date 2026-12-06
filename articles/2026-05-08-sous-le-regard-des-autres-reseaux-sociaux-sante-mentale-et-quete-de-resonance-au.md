@@ -1,8 +1,7 @@
 ---
 titre: Sous le regard des autres : réseaux sociaux, santé mentale et quête de résonance au travail
 date: 2026-05-08 16:08
-slug: sous-le-regard-des-autres-reseaux-sociaux-sante-mentale-et-quete-de-resonance-au-travail
-exergue: https://theworldofbanksy.de/multimediaguide/wp-content/uploads/2025/04/mobile-lovers-1920x1080-1.jpg
+slug: https://banksyexplained.com/images/murals/mobile-lovers-2014-2/MOBILE-LOVERS-SCALE.jpg
 exergue_legende: "Mobile Lovers" - BANKSY
 exergue_alt: Mobile Lovers - The World of Banksy
 ---
