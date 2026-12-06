@@ -2,8 +2,8 @@
 titre: La bienveillance : vertu ou injonction silencieuse ?
 date: 2025-10-16 07:00
 slug: la-bienveillance-vertu-ou-injonction-silencieuse
-exergue: https://streetarts.blog/wp-content/uploads/2019/07/street-art-seth.jpg
-exergue_legende: "L'enfant Prométhéen" - Seth Globepainter
+exergue: https://i-mom.unimedias.fr/2020/09/15/seth_globepainter_1.jpg?auto=format%2Ccompress&crop=faces&cs=tinysrgb&fit=max&ixlib=php-4.1.0&w=1050
+exergue_legende: "Les petits chevaliers" - Seth Globepainter
 exergue_alt: Seth le globe-painter : l'enfant prométhéen. – Street/Art
 ---
 
