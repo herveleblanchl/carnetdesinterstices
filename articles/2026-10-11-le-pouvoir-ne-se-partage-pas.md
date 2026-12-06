@@ -2,7 +2,7 @@
 titre: Le pouvoir ne se partage pas
 date: 2026-10-11 09:17
 slug: le-pouvoir-ne-se-partage-pas
-exergue: http://carnetdesinterstices.wordpress.com/wp-content/uploads/2026/10/3fa38-8303af_cb5bb363b0374b2482328b6cbc172e48mv2.jpg
+exergue: [https://www.saype-artiste.com/](https://www.minneapolisparks.org/wp-content/uploads/2026/06/Presskit-drone_1-scaled.jpg)
 exergue_legende: "Beyond Walls" - SAYPE
 exergue_alt: SAYPE | Home
 ---
