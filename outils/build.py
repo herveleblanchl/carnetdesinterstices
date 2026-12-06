@@ -917,7 +917,8 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 @media (max-width:720px){
 .wrap{padding-left:20px;padding-right:20px}
 .header-in{padding-top:14px;padding-bottom:14px;gap:0 16px}
-.menu-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);font-family:var(--ui);font-size:15px;font-weight:500;cursor:pointer;color:var(--ink)}
+.brand{flex:1 1 0;min-width:0}.brand span{font-size:19px;line-height:1.2}
+.menu-btn{margin-left:auto;flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);font-family:var(--ui);font-size:15px;font-weight:500;cursor:pointer;color:var(--ink)}
 .menu-chk{position:absolute;opacity:0;width:1px;height:1px;display:block}
 .menu-chk:focus-visible+.menu-btn{outline:3px solid var(--accent);outline-offset:2px}
 .menu-chk:checked+.menu-btn{background:var(--ink);color:var(--paper)}
