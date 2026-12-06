@@ -513,92 +513,11 @@ def card(p, base, with_ex=True):
     ex = ""
     if with_ex and p["exergue"] and p["exergue"]["caption"]:
         ex = f'<p class="card-ex">Exergue : {E(short(p["exergue"]["caption"], 70))}</p>'
-    th = ""
-    if p["exergue"]:
-        th = (f'<a class="card-img" href="{base}{p["url"]}" tabindex="-1" aria-hidden="true">'
-              f'<img src="{E(img_src(p["exergue"]["src"], base))}" alt="" loading="lazy"></a>')
     return f"""<article class="card">
-{th}<p class="date">{fdate(p['date'])}</p>
+<p class="date">{fdate(p['date'])}</p>
 <h3><a href="{base}{p['url']}">{E(p['title'])}</a></h3>
 <p class="card-x">{E(p['excerpt'])}</p>{ex}
 </article>"""
-
-
-def fetch_image(url, out):
-    """Télécharge une image distante dans out/images/ex/ ; renvoie son chemin local, ou None si impossible."""
-    import hashlib, urllib.request
-    url = "https:" + url if url.startswith("//") else url
-    name = hashlib.sha1(url.encode("utf-8")).hexdigest()[:12]
-    rel_dir = os.path.join(out, "images", "ex")
-    for ext in ("jpg", "png", "webp", "gif"):          # déjà téléchargée pendant cette construction
-        if os.path.isfile(os.path.join(rel_dir, f"{name}.{ext}")):
-            return f"images/ex/{name}.{ext}"
-    req = urllib.request.Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36",
-        "Accept": "image/avif,image/webp,image/*,*/*;q=0.8"})
-    try:
-        with urllib.request.urlopen(req, timeout=25) as r:
-            ctype = (r.headers.get("Content-Type") or "").split(";")[0].strip().lower()
-            data = r.read(20 * 1024 * 1024 + 1)
-    except Exception as e:
-        print(f"  image non récupérée ({type(e).__name__}) : {url}", file=sys.stderr)
-        return None
-    exts = {"image/jpeg": "jpg", "image/jpg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif"}
-    if ctype not in exts or not data or len(data) > 20 * 1024 * 1024:
-        print(f"  image refusée (type « {ctype} ») : {url}", file=sys.stderr)
-        return None
-    os.makedirs(rel_dir, exist_ok=True)
-    with open(os.path.join(rel_dir, f"{name}.{exts[ctype]}"), "wb") as f:
-        f.write(data)
-    return f"images/ex/{name}.{exts[ctype]}"
-
-
-def localize_images(items, out):
-    """Copie sur le site les images hébergées ailleurs (exergues et images dans le texte)."""
-    if os.environ.get("NO_LOCALIZE"):
-        return
-    ok = bad = 0
-    def grab(u):
-        nonlocal ok, bad
-        r = fetch_image(u, out)
-        if r: ok += 1
-        else: bad += 1
-        return r
-    for p in items:
-        ex = p.get("exergue")
-        if ex and re.match(r"(https?:)?//", ex["src"] or ""):
-            loc = grab(ex["src"])
-            if loc:
-                ex["src"] = loc
-        if p.get("body"):
-            def rep(m):
-                loc = grab(m.group(2)) if re.match(r"(https?:)?//", m.group(2)) else None
-                return m.group(1) + (loc or m.group(2)) + m.group(3)
-            p["body"] = re.sub(r'(<img [^>]*?src=")([^"]+)(")', rep, p["body"])
-    print(f"images copiées sur le site : {ok} ; non récupérées : {bad}")
-
-
-WALL_PATTERN = ["big", "", "", "tall", "", "wide", "", "tall", "", "wide", "", "wide"]
-
-
-def wall(posts, base="", n=12):
-    """Mur d'images : les exergues des derniers articles, en grille géométrique."""
-    tiles = []
-    k = 0
-    for p in posts:
-        if not p["exergue"]:
-            continue
-        cls = WALL_PATTERN[k % len(WALL_PATTERN)]
-        ex = p["exergue"]
-        cap = ex["caption"] or p["title"]
-        tiles.append(
-            f'<a class="wt {cls}" href="{base}{p["url"]}">'
-            f'<img src="{E(img_src(ex["src"], base))}" alt="{E(ex["alt"])}" loading="lazy">'
-            f'<span class="wt-c"><em>{E(p["title"])}</em><small>{E(short(cap, 60))}</small></span></a>')
-        k += 1
-        if k >= n:
-            break
-    return '<section class="wall" aria-label="Les œuvres du carnet"><div class="wall-g">' + "".join(tiles) + "</div></section>"
 
 
 def build(posts, pages, out, root=None):
@@ -613,7 +532,6 @@ def build(posts, pages, out, root=None):
     global OG_DEFAULT
     OG_DEFAULT = (SITE["url"] + "/images/og-default.jpg"
                   if os.path.isfile(os.path.join(out, "images", "og-default.jpg")) else None)
-    localize_images(list(posts) + list(pages.values()), out)
     write(out, "style.css", CSS)
     write(out, "site.js", JS)
 
@@ -743,10 +661,15 @@ def build(posts, pages, out, root=None):
 <div class="hero-t">
 <p class="eyebrow">Philosophie · Management</p>
 <h1>Un espace rare où philosophie et management se rencontrent, où les évidences se confrontent et où le sens se cherche dans les <em>interstices du réel</em>.</h1>
+{follow_block(b, 'abo')}
 </div>
+<div class="hero-art"><svg viewBox="0 0 440 520" role="img" aria-label="Composition de blocs séparés par de fins interstices">
+<rect x="0" y="0" width="200" height="240" fill="#1C1B18"/><rect x="216" y="0" width="224" height="150" fill="#E3DCCB"/>
+<rect x="216" y="166" width="104" height="74" fill="#7A2E22"/><rect x="336" y="166" width="104" height="74" fill="#1C1B18"/>
+<rect x="0" y="256" width="120" height="264" fill="#E3DCCB"/><rect x="136" y="256" width="304" height="120" fill="#1C1B18"/>
+<rect x="136" y="392" width="150" height="128" fill="#E3DCCB"/><rect x="302" y="392" width="138" height="128" fill="#1C1B18"/></svg>
+<p>L’interstice : ce qui n’est pas complètement disponible.</p></div>
 </section>
-{wall(posts, b)}
-<section class="wrap wall-after">{follow_block(b, 'abo')}</section>
 <section class="feature"><div class="wrap">
 <p class="eyebrow muted">À la une · {fdate(top['date'])}</p>
 <div class="feat-grid">
@@ -827,23 +750,6 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 .hero-t{flex:1 1 520px;min-width:0}
 .hero h1{margin:0;font-family:var(--display);font-weight:400;font-size:48px;line-height:1.14;letter-spacing:-.015em}
 .hero h1 em{color:var(--accent)}
-.hero{display:block;padding-top:48px;padding-bottom:36px}.hero-t{max-width:880px}
-.hero h1{font-size:40px}
-.wall-after{padding-top:8px;padding-bottom:8px}.wall-after .follow{margin-top:24px}
-.wall{padding:0 40px 8px;max-width:1200px;margin:0 auto}
-.wall-g{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;grid-auto-flow:dense;gap:8px}
-.wt{position:relative;display:block;overflow:hidden;background:#D9D1BD;color:var(--paper);text-decoration:none}
-.wt.big{grid-column:span 2;grid-row:span 2}.wt.tall{grid-row:span 2}.wt.wide{grid-column:span 2}
-.wt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.wt:hover,.wt:focus-visible{color:var(--paper)}.wt:hover img,.wt:focus-visible img{transform:scale(1.04)}
-.wt-c{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(to top,rgba(28,27,24,.82),rgba(28,27,24,0));opacity:0;transition:opacity .25s}
-.wt:hover .wt-c,.wt:focus-visible .wt-c{opacity:1}
-.wt-c em{display:block;font-family:var(--display);font-style:normal;font-size:19px;line-height:1.2}
-.wt-c small{display:block;margin-top:4px;font-family:var(--ui);font-size:12px;opacity:.85}
-.wt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media(max-width:900px){.wall{padding:0 20px 16px}.wall-g{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}.wt-c{opacity:1;padding:30px 10px 8px}.wt-c em{font-size:15px}.wt-c small{display:none}}
-.card-img{display:block;margin:0 0 16px;aspect-ratio:3/2;overflow:hidden;background:#D9D1BD}
-.card-img img{width:100%;height:100%;object-fit:cover;display:block}
 .hero-art{flex:0 1 400px;min-width:260px}
 .hero-art svg{display:block;width:100%;height:auto}
 .hero-art p{margin:16px 0 0;font-size:15px;font-style:italic;color:var(--muted)}
