@@ -309,10 +309,22 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..
          "&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Inter:wght@400;500;600&display=swap")
 
 
-def head(title, desc, path, base, og_image=None, article=False):
+OG_DEFAULT = None   # adresse de l'image de partage par défaut (renseignée au moment de la construction)
+
+
+def head(title, desc, path, base, og_image=None, article=False, jsonld=None):
     full = SITE["name"] if not title else f"{title} — {SITE['name']}"
     url = SITE["url"] + "/" + re.sub(r"index\.html$", "", path)
+    og_image = og_image or OG_DEFAULT
     img = f'<meta property="og:image" content="{E(og_image)}">' if og_image else ""
+    if og_image:
+        img += '\n<meta name="twitter:card" content="summary_large_image">'
+        img += f'\n<meta name="twitter:image" content="{E(og_image)}">'
+        if og_image == OG_DEFAULT:
+            img += '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'
+    ld = ""
+    if jsonld:
+        ld = '<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
     return f"""<!doctype html>
 <html lang="fr">
 <head>
@@ -333,7 +345,7 @@ def head(title, desc, path, base, og_image=None, article=False):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="{base}style.css">
-</head>
+{ld}</head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu principal</a>
 """
@@ -355,6 +367,36 @@ def header(base, active=""):
 </header>
 <main id="contenu">
 """
+
+
+def jsonld_site():
+    return {"@context": "https://schema.org", "@type": "WebSite", "name": SITE["name"],
+            "url": SITE["url"] + "/", "inLanguage": "fr-FR", "description": SITE["tagline"],
+            "publisher": {"@type": "Person", "name": SITE["author"]}}
+
+
+def jsonld_article(p, url, image):
+    d = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"],
+         "description": p["excerpt"], "inLanguage": "fr-FR",
+         "datePublished": p["date"].strftime("%Y-%m-%d"),
+         "author": {"@type": "Person", "name": SITE["author"]},
+         "publisher": {"@type": "Person", "name": SITE["author"]},
+         "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+         "isPartOf": {"@type": "Blog", "name": SITE["name"], "url": SITE["url"] + "/"}}
+    if image:
+        d["image"] = [image]
+    if p.get("thinkers"):
+        d["about"] = [{"@type": "Person", "name": n} for n in p["thinkers"]]
+    return d
+
+
+def subscribe_cta(base):
+    """Bloc d'abonnement bien visible en fin d'article."""
+    return (f'<section class="cta" aria-labelledby="cta-t"><p class="cta-k">Le Carnet, chaque samedi</p>'
+            f'<h2 id="cta-t">Ce texte vous a parlé ?</h2>'
+            f'<p class="cta-p">Recevez chaque nouvel article directement dans votre boîte mail : '
+            f'une lecture pour penser le travail autrement, sans publicité.</p>'
+            f'{follow_block(base, "abo-fin")}</section>')
 
 
 def follow_block(base, ident="abo"):
@@ -487,6 +529,9 @@ def build(posts, pages, out, root=None):
     if root and os.path.isdir(os.path.join(root, "images")):
         shutil.copytree(os.path.join(root, "images"), os.path.join(out, "images"),
                         ignore=shutil.ignore_patterns("*.txt", "*.md", ".*"))
+    global OG_DEFAULT
+    OG_DEFAULT = (SITE["url"] + "/images/og-default.jpg"
+                  if os.path.isfile(os.path.join(out, "images", "og-default.jpg")) else None)
     write(out, "style.css", CSS)
     write(out, "site.js", JS)
 
@@ -522,7 +567,9 @@ def build(posts, pages, out, root=None):
                           f'{E(next_p["title"])}</a>')
         sf = ""
         body = re.sub(r'(<img [^>]*?src=")(?!https?:|//|/|data:)', lambda m: m.group(1) + b, p["body"])
-        html_ = head(p["title"], p["excerpt"], path, b, abs_src(p["exergue"]["src"]) if p["exergue"] else None, True)
+        art_url = SITE["url"] + "/" + path.replace("index.html", "")
+        art_img = abs_src(p["exergue"]["src"]) if p["exergue"] else None
+        html_ = head(p["title"], p["excerpt"], path, b, art_img, True, jsonld_article(p, art_url, art_img or OG_DEFAULT))
         html_ += header(b, "cat")
         html_ += f"""<div class="wrap article-wrap">
 <p class="crumb"><a href="{b}">Accueil</a> › <a href="{b}{CAT_SLUG}/">Carnet d’inspiration</a></p>
@@ -532,7 +579,7 @@ def build(posts, pages, out, root=None):
 <h1 class="art-title">{E(p['title'])}</h1>
 {plate(p['exergue'], base=b)}
 <div class="prose">{body}</div>
-{follow_block(b, 'abo')}
+{subscribe_cta(b)}
 {share(p, b)}
 {comments_html(p)}
 <nav class="pn-wrap" aria-label="Autres articles">{nav_links}</nav>
@@ -609,7 +656,7 @@ def build(posts, pages, out, root=None):
     path = "index.html"
     b = ""
     top = posts[0]
-    h = head("", SITE["tagline"], path, b, abs_src(top["exergue"]["src"]) if top["exergue"] else None) + header(b, "home")
+    h = head("", SITE["tagline"], path, b, None, False, jsonld_site()) + header(b, "home")
     h += f"""<section class="wrap hero">
 <div class="hero-t">
 <p class="eyebrow">Philosophie · Management</p>
@@ -710,6 +757,13 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 .follow label,.follow-t{display:block;margin:0 0 12px;font-size:17px;font-style:italic;color:var(--muted)}
 .follow-l{margin:0;font-family:var(--ui);font-size:15px}
 .follow-brevo{}.follow form{position:relative}.follow .nl-msg{margin:12px 0 0;font-family:var(--ui);font-size:15px;color:var(--ink)}.follow .nl-msg:empty{display:none}.follow .nl-note{margin:10px 0 18px;font-family:var(--ui);font-size:13px;color:var(--muted)}
+.cta{margin:56px 0 8px;padding:36px 32px;background:var(--paper2);border-top:4px solid var(--accent)}
+.cta-k{margin:0 0 8px;font-family:var(--ui);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.cta h2{margin:0 0 10px;font-family:var(--display);font-size:30px;line-height:1.2;font-weight:500}
+.cta-p{margin:0 0 4px;font-size:18px;color:var(--muted)}
+.cta .follow{margin-top:18px;max-width:none}
+.cta .follow label{position:absolute;left:-9999px}
+@media(max-width:600px){.cta{padding:28px 20px}.cta h2{font-size:25px}}
 .follow .row{display:flex;flex-wrap:wrap;gap:8px}
 .follow input{flex:1 1 240px;min-width:0;min-height:48px;padding:0 16px;border:1px solid var(--ink);border-radius:0;background:#FBF9F4;color:var(--ink);font-family:var(--ui);font-size:15px}
 .follow button,.btn{min-height:48px;padding:0 24px;border:1px solid var(--ink);border-radius:0;background:var(--ink);color:var(--paper);font-family:var(--ui);font-size:15px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
