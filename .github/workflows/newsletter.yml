@@ -4,6 +4,8 @@ on:
   workflow_run:
     workflows: ["Publier le site"]
     types: [completed]
+  schedule:
+    - cron: "35 6 * * *"       # chaque jour vers 7 h 35 (Paris, hiver) : après l'heure de sortie des articles (7 h 00)
   workflow_dispatch:           # bouton « Run workflow » pour lancer à la main
 
 permissions:
@@ -15,7 +17,7 @@ env:
 jobs:
   newsletter:
     # seulement si la publication du site a réussi
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
