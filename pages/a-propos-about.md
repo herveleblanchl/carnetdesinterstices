@@ -5,14 +5,13 @@ slug: a-propos-about
 format: html
 ---
 
-<figure style="margin:0 0 48px;max-width:480px">
-<img src="/images/portrait-herve.jpg" alt="Portrait de Hervé Leblanc" style="display:block;width:100%;height:auto;border:1px solid #1C1B18">
-<figcaption style="margin-top:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#5E5A50">H. Leblanc</figcaption>
-</figure>
-
 <div class="wp-block-columns">
 <div class="wp-block-column" style="flex:1 1 220px!important">
 <h2>À mon sujet</h2>
+<figure style="margin:28px 0 0;max-width:260px">
+<img src="/images/portrait-herve.jpg" alt="Portrait de Hervé Leblanc" style="display:block;width:100%;height:auto">
+<figcaption style="margin-top:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:#5E5A50">H. Leblanc</figcaption>
+</figure>
 </div>
 <div class="wp-block-column" style="flex:2 1 420px!important">
 <h3>Hervé Leblanc</h3>
