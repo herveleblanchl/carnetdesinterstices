@@ -36,6 +36,7 @@ PAGES_NAV = [  # (slug WordPress, libelle)
     ("le-carnet-des-interstices", "Le Carnet des Interstices"),
     ("a-propos-about", "À propos / About"),
 ]
+LEGAL_PAGES = [("mentions-legales", "Mentions légales"), ("confidentialite", "Confidentialité")]
 CAT_SLUG = "carnet-dinspiration"
 
 THINKERS = [  # (nom affiche, motif)
@@ -432,6 +433,7 @@ def follow_block(base, ident="abo"):
 def footer(base):
     soc = "".join(f'<a href="{E(u)}" rel="me noopener">{E(n)}</a>' for n, u in SITE["social"])
     pg = "".join(f'<a href="{base}{s}/">{E(l)}</a>' for s, l in PAGES_NAV)
+    legal = "".join(f' · <a href="{base}{s}/">{E(l)}</a>' for s, l in LEGAL_PAGES)
     return f"""</main>
 <footer class="site-footer">
 <div class="wrap foot-in">
@@ -439,7 +441,7 @@ def footer(base):
 <nav aria-label="Pages"><a href="{base}{CAT_SLUG}/">Carnet d’inspiration</a>{pg}<a href="{base}penseurs/">Penseurs</a></nav>
 <nav aria-label="Réseaux">{soc}<a href="{base}feed.xml">Flux RSS</a></nav>
 </div>
-<div class="foot-line"><div class="wrap">{E(SITE['url'].replace('https://', ''))}</div></div>
+<div class="foot-line"><div class="wrap">{E(SITE['url'].replace('https://', ''))}{legal}</div></div>
 </footer>
 <script src="{base}site.js" defer></script>
 </body>
@@ -620,7 +622,7 @@ def build(posts, pages, out, root=None):
 
     # --- pages libres
     for slug, pg in pages.items():
-        if slug not in [s for s, _ in PAGES_NAV]:
+        if slug not in [s for s, _ in PAGES_NAV] + [s for s, _ in LEGAL_PAGES]:
             continue
         path = pg["url"] + "index.html"
         b = base_of(path)
@@ -737,7 +739,7 @@ def build(posts, pages, out, root=None):
           f'<atom:link href="{SITE["url"]}/feed.xml" rel="self" type="application/rss+xml"/>\n'
           f'<description>{E(SITE["tagline"])}</description>\n<language>fr-FR</language>\n'
           f'<lastBuildDate>{last}</lastBuildDate>\n' + items.replace("</item>", "</item>\n") + '</channel>\n</rss>\n')
-    urls = [""] + [p["url"] for p in posts] + [pg["url"] for s, pg in pages.items() if s in [x for x, _ in PAGES_NAV]] \
+    urls = [""] + [p["url"] for p in posts] + [pg["url"] for s, pg in pages.items() if s in [x for x, _ in PAGES_NAV] + [x for x, _ in LEGAL_PAGES]] \
         + [CAT_SLUG + "/", "penseurs/"] + [f"penseurs/{slugify(n)}/" for n, _ in tlist]
     write(out, "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
           + "".join(f"<url><loc>{SITE['url']}/{u}</loc></url>" for u in urls) + "</urlset>")
@@ -916,6 +918,7 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 .foot-name{margin:0 0 12px;font-family:var(--display);font-size:26px;font-weight:500;color:var(--ink)}
 .foot-in nav{flex:0 1 220px;display:flex;flex-direction:column;font-family:var(--ui);font-size:14px}
 .foot-in nav a{color:var(--ink);text-decoration:none;padding:10px 0}.foot-in nav a:hover{color:var(--accent)}
+.foot-line a{color:inherit;text-decoration:underline;text-underline-offset:3px}.foot-line a:hover{color:var(--accent)}
 .foot-line{border-top:1px solid var(--rule);font-family:var(--ui);font-size:12px;color:var(--muted);padding:20px 0}
 .menu-chk,.menu-btn{display:none}
 @media (max-width:720px){
