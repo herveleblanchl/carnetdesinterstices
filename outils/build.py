@@ -604,6 +604,23 @@ def build(posts, pages, out, root=None):
         if p["thinkers"]:
             th = ('<div class="side-block"><p class="side-t">Penseurs cités</p><ul class="chips">' + "".join(
                 f'<li><a href="{b}penseurs/{slugify(n)}/">{E(n)}</a></li>' for n in p["thinkers"]) + "</ul></div>")
+        # --- « À lire ensuite » : articles publiés partageant le plus de penseurs (puis les plus proches en date)
+        rel = ""
+        if p["thinkers"]:
+            mine = set(p["thinkers"])
+            cand = []
+            for q in posts:
+                if q is p or q is prev_p or q is next_p:
+                    continue
+                common = mine & set(q["thinkers"])
+                if len(common) >= 2 or (len(common) >= 1 and len(mine) <= 2):
+                    cand.append((-len(common), abs((q["date"] - p["date"]).days), q))
+            cand.sort(key=lambda t: (t[0], t[1]))
+            pick = [c[2] for c in cand[:3]]
+            if pick:
+                rel = '<div class="more"><h2 class="more-t">À lire ensuite</h2><ol class="plist">' + "".join(
+                    f'<li><a href="{b}{q["url"]}"><span class="pl-d">{fdate(q["date"])}</span>'
+                    f'<span class="pl-t">{E(q["title"])}</span></a></li>' for q in pick) + "</ol></div>"
         nav_links = ""
         if prev_p:
             nav_links += (f'<a class="pn" href="{b}{prev_p["url"]}"><span>← Précédent · {fdate(prev_p["date"])}</span>'
@@ -628,6 +645,7 @@ def build(posts, pages, out, root=None):
 {subscribe_cta(b)}
 {share(p, b)}
 {comments_html(p)}
+{rel}
 <nav class="pn-wrap" aria-label="Autres articles">{nav_links}</nav>
 </article>
 <aside class="art-side">{toc}{th}</aside>
@@ -936,6 +954,7 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 .search input{width:100%;min-height:52px;padding:0 16px;border:1px solid var(--ink);border-radius:0;background:#FBF9F4;color:var(--ink);font-family:var(--ui);font-size:16px}
 .count{margin:10px 0 0;font-family:var(--ui);font-size:13px;color:var(--muted)}
 .year h2{margin:40px 0 12px;font-family:var(--display);font-weight:400;font-size:32px;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.more{margin:56px 0 8px}.more-t{font-family:var(--display);font-weight:400;font-size:26px;margin:0 0 12px}
 .plist{margin:0;padding:0;list-style:none}
 .plist li{border-bottom:1px solid var(--rule)}
 .plist a{display:flex;flex-wrap:wrap;gap:4px 24px;padding:14px 0;color:var(--ink);text-decoration:none}
