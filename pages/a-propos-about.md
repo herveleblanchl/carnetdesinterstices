@@ -6,7 +6,7 @@ format: html
 ---
 
 <figure style="margin:0 0 48px;max-width:480px">
-<img src="https://carnetdesinterstices.wordpress.com/wp-content/uploads/2025/10/image-1-1.jpg?w=1200" alt="Portrait de Hervé Leblanc" style="display:block;width:100%;height:auto;border:1px solid #1C1B18">
+<img src="h/images/portrait-herve.jpg" alt="Portrait de Hervé Leblanc" style="display:block;width:100%;height:auto;border:1px solid #1C1B18">
 <figcaption style="margin-top:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#5E5A50">H. Leblanc</figcaption>
 </figure>
 
