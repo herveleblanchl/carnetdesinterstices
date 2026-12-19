@@ -4,7 +4,7 @@ date: 2026-12-19
 slug: commencer-ici
 ---
 
-Le Carnet compte plus de cent textes, et on ne sait pas toujours par où entrer. Voici huit portes d’entrée, regroupées selon ce qui vous amène. Chacune se lit seule, sans connaître les autres.
+Le Carnet compte plus de cent textes, et on ne sait pas toujours par où entrer. Voici sept portes d’entrée, regroupées selon ce qui vous amène. Chacune se lit seule, sans connaître les autres.
 
 ## Le sens du travail
 
@@ -37,10 +37,6 @@ Un mot partout, dont on ne sait plus très bien ce qu’il signifie : une qualit
 
 **[Sous le regard des autres : réseaux sociaux, santé mentale et quête de résonance au travail](/2026/05/08/sous-le-regard-des-autres-reseaux-sociaux-sante-mentale-et-quete-de-resonance-au-travail/)**
 Santé mentale, réseaux sociaux, résonance : ce que fait le regard des autres à notre manière d’être au travail.
-
-## Un dialogue à deux voix
-
-Certains textes naissent d’une conversation. Dans **[Les interstices à deux voix : La bienveillance, vertu ou injonction silencieuse ?](/2025/10/28/les-interstices-a-deux-voix-la-bienveillance-vertu-ou-injonction-silencieuse/)**, la réflexion se construit à deux, en écrivant, pour que les idées se contredisent et se déplacent.
 
 ## Pour aller plus loin
 
