@@ -699,7 +699,7 @@ def build(posts, pages, out, root=None):
 <p class="eyebrow">Philosophie · Management</p>
 <h1>Un espace rare où philosophie et management se rencontrent, où les évidences se confrontent et où le sens se cherche dans les <em>interstices du réel</em>.</h1>
 {follow_block(b, 'abo')}
-<p class="start-link">Nouveau ici ? <a href="{b}commencer-ici/">Commencez par ces huit textes →</a></p>
+<p class="start-link">Nouveau ici ? <a href="{b}commencer-ici/">Commencez par ces sept textes →</a></p>
 </div>
 <div class="hero-art">{mosaic(posts, b)}
 <p>L’interstice : ce qui n’est pas complètement disponible.</p></div>
