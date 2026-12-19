@@ -39,6 +39,23 @@ PAGES_NAV = [  # (slug WordPress, libelle)
 LEGAL_PAGES = [("mentions-legales", "Mentions légales"), ("confidentialite", "Confidentialité")]
 CAT_SLUG = "carnet-dinspiration"
 
+THINKER_INTROS = {  # courte presentation affichee en haut de la page du penseur
+    "Hannah Arendt": "Philosophe allemande (1906-1975), élève de Heidegger puis exilée aux États-Unis. Elle distingue le travail, l’œuvre et l’action, et pense la responsabilité, la pluralité humaine et ce que devient le monde commun. Une boussole du Carnet pour parler de travail, d’autorité et de jugement.",
+    "Hartmut Rosa": "Sociologue et philosophe allemand (né en 1965), théoricien de l’accélération sociale et de la résonance : la qualité de la relation qui nous lie au monde, aux autres et à ce que nous faisons. Il sert au Carnet à penser la fatigue, l’attention et le sens dans les organisations.",
+    "Aristote": "Philosophe grec (384-322 av. J.-C.). Son éthique de la vertu, sa pensée de la prudence (phronèsis) et de l’action juste éclairent la question du geste approprié, de l’habitude et du bien vivre ensemble.",
+    "Michel Foucault": "Philosophe français (1926-1984). Il analyse les rapports entre savoir et pouvoir, la discipline, la surveillance et les manières dont on gouverne les conduites. Une grille de lecture pour regarder les institutions et leurs normes.",
+    "Friedrich Nietzsche": "Philosophe allemand (1844-1900). Critique des valeurs reçues, de la morale du ressentiment et des évidences, il invite à se demander ce que l’on valorise vraiment et pourquoi.",
+    "Maurice Merleau-Ponty": "Philosophe français (1908-1961), penseur du corps vécu et de la perception. Pour lui, nous habitons le monde par notre corps avant de le penser : un appui pour parler de présence, de regard et de relation.",
+    "Emmanuel Levinas": "Philosophe français d’origine lituanienne (1906-1995). Son éthique part du visage d’autrui, qui nous oblige avant tout contrat : une manière de penser la responsabilité envers l’autre, au cœur de toute relation de soin.",
+    "Karl Marx": "Philosophe et économiste allemand (1818-1883). Son analyse du travail, de l’aliénation et de la valeur permet d’interroger ce que le travail fait à celles et ceux qui l’accomplissent.",
+    "Karl Weick": "Psychosociologue américain (né en 1936), théoricien de l’organisation. Il décrit comment les équipes donnent du sens à ce qui leur arrive (sensemaking) et comment les organisations tiennent face à l’imprévu.",
+    "Martin Heidegger": "Philosophe allemand (1889-1976). Sa réflexion sur l’être-au-monde, la technique et l’habiter nourrit les textes du Carnet sur la présence, le temps et le lieu.",
+    "Paul Ricœur": "Philosophe français (1913-2005). Penseur du récit, de l’identité narrative, de la reconnaissance et de la justice, il aide à comprendre comment nous nous racontons et comment nous sommes reconnus.",
+    "Axel Honneth": "Philosophe et sociologue allemand (né en 1949). Sa théorie de la reconnaissance montre que l’estime et le respect reçus des autres sont une condition de la confiance en soi, y compris au travail.",
+    "Simone Weil": "Philosophe française (1909-1943). Elle a connu le travail d’usine et fait de l’attention la forme la plus rare et la plus pure de la générosité. Une voix pour penser l’enracinement, le malheur et le soin.",
+    "Byung-Chul Han": "Philosophe germano-coréen (né en 1959). Il décrit la société de la performance, de la transparence et de la fatigue, où chacun devient l’entrepreneur épuisé de lui-même.",
+}
+
 THINKERS = [  # (nom affiche, motif)
     ("Hannah Arendt", r"\bArendt\b"), ("Hartmut Rosa", r"\bRosa\b(?! Parks| Luxemburg)"),
     ("Aristote", r"\bAristote\b"), ("Platon", r"\bPlaton\b"), ("Socrate", r"\bSocrate\b"),
@@ -680,9 +697,13 @@ def build(posts, pages, out, root=None):
     for n, ps in tlist:
         path = f"penseurs/{slugify(n)}/index.html"
         b = base_of(path)
-        h = head(n, f"Articles du carnet où {n} est convoqué.", path, b) + header(b, "penseurs")
+        h = head(n, (THINKER_INTROS.get(n) or f"Articles du carnet où {n} est convoqué.")[:200], path, b) + header(b, "penseurs")
         h += f'<div class="wrap list-wrap"><p class="crumb"><a href="{b}penseurs/">← Tous les penseurs</a></p><h1 class="art-title">{E(n)}</h1>'
-        h += f'<p class="lede">{len(ps)} article{"s" if len(ps) > 1 else ""}.</p><ol class="plist">'
+        intro = THINKER_INTROS.get(n)
+        if intro:
+            h += f'<p class="lede">{E(intro)}</p><p class="count">{len(ps)} article{"s" if len(ps) > 1 else ""} du Carnet :</p><ol class="plist">'
+        else:
+            h += f'<p class="lede">{len(ps)} article{"s" if len(ps) > 1 else ""}.</p><ol class="plist">'
         for p in ps:
             h += (f'<li><a href="{b}{p["url"]}"><span class="pl-d">{fdate(p["date"])}</span>'
                   f'<span class="pl-t">{E(p["title"])}</span></a></li>')
@@ -927,6 +948,7 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 .foot-name{margin:0 0 12px;font-family:var(--display);font-size:26px;font-weight:500;color:var(--ink)}
 .foot-in nav{flex:0 1 220px;display:flex;flex-direction:column;font-family:var(--ui);font-size:14px}
 .foot-in nav a{color:var(--ink);text-decoration:none;padding:10px 0}.foot-in nav a:hover{color:var(--accent)}
+.count{font-family:var(--ui);font-size:14px;color:var(--ink);margin:22px 0 6px;opacity:.75}
 .start-link{margin:18px 0 0;font-family:var(--ui);font-size:15px}.start-link a{color:var(--accent);font-weight:500}
 .foot-line a{color:inherit;text-decoration:underline;text-underline-offset:3px}.foot-line a:hover{color:var(--accent)}
 .foot-line{border-top:1px solid var(--rule);font-family:var(--ui);font-size:12px;color:var(--muted);padding:20px 0}
