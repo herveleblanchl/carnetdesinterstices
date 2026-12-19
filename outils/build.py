@@ -36,7 +36,7 @@ PAGES_NAV = [  # (slug WordPress, libelle)
     ("le-carnet-des-interstices", "Le Carnet des Interstices"),
     ("a-propos-about", "À propos / About"),
 ]
-LEGAL_PAGES = [("mentions-legales", "Mentions légales"), ("confidentialite", "Confidentialité")]
+LEGAL_PAGES = [("newsletter", "Newsletter"), ("mentions-legales", "Mentions légales"), ("confidentialite", "Confidentialité")]
 CAT_SLUG = "carnet-dinspiration"
 
 THINKER_INTROS = {  # courte presentation affichee en haut de la page du penseur
@@ -648,6 +648,7 @@ def build(posts, pages, out, root=None):
         h += f"""<div class="wrap page-wrap">
 <h1 class="art-title">{E(pg['title'])}</h1>
 <div class="prose">{pg['body']}</div>
+{follow_block(b, 'abo') if slug == 'newsletter' else ''}
 </div>"""
         h += footer(b)
         write(out, path, h)
