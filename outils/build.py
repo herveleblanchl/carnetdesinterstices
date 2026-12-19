@@ -536,8 +536,9 @@ def mosaic(posts, base=""):
             continue
         x, y, w, h = LOGO_BLOCKS[k]
         ex = p["exergue"]
+        cls = "mo mo-s" if w <= 110 else ("mo mo-n" if w <= 130 else "mo")
         tiles.append(
-            f'<a class="mo" style="position:absolute;display:block;overflow:hidden;background:#D9D1BD;left:{x/440*100:.3f}%;top:{y/520*100:.3f}%;width:{w/440*100:.3f}%;height:{h/520*100:.3f}%" '
+            f'<a class="{cls}" style="position:absolute;display:block;overflow:hidden;background:#D9D1BD;left:{x/440*100:.3f}%;top:{y/520*100:.3f}%;width:{w/440*100:.3f}%;height:{h/520*100:.3f}%" '
             f'href="{base}{p["url"]}" title="{E(p["title"])}">'
             f'<img style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block" src="{E(img_src(ex["src"], base))}" alt="{E(ex["alt"])}" loading="lazy">'
             f'<span class="mo-c">{E(short(p["title"], 70))}</span></a>')
@@ -780,6 +781,8 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 .mo-c{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(to top,rgba(28,27,24,.85),rgba(28,27,24,0));color:#F3EFE6;font-family:var(--display);font-size:13px;line-height:1.25;opacity:0;transition:opacity .25s}
 .mo:hover .mo-c,.mo:focus-visible .mo-c{opacity:1}
 .mo:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mo-s .mo-c{display:none}
+.mo-n .mo-c{font-size:11px;padding:18px 8px 7px}
 @media(max-width:700px){.mo-c{display:none}}
 .hero-art svg{display:block;width:100%;height:auto}
 .hero-art p{margin:16px 0 0;font-size:15px;font-style:italic;color:var(--muted)}
