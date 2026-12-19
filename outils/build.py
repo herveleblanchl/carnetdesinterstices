@@ -32,7 +32,7 @@ SITE = {
     ],
 }
 PAGES_NAV = [  # (slug WordPress, libelle)
-    ("les-interstices-a-deux-voix", "Les Interstices à deux voix"),
+    ("commencer-ici", "Commencer ici"),
     ("le-carnet-des-interstices", "Le Carnet des Interstices"),
     ("a-propos-about", "À propos / About"),
 ]
@@ -635,6 +635,14 @@ def build(posts, pages, out, root=None):
         h += footer(b)
         write(out, path, h)
 
+    # --- ancienne page « Les Interstices à deux voix » : redirige vers « Commencer ici »
+    dest = SITE["url"] + "/commencer-ici/"
+    write(out, "les-interstices-a-deux-voix/index.html",
+          '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Commencer ici</title>'
+          f'<link rel="canonical" href="{dest}"><meta http-equiv="refresh" content="0; url={dest}">'
+          '<meta name="robots" content="noindex"></head><body>'
+          f'<p><a href="{dest}">Cette page a déménagé : commencer ici</a></p></body></html>')
+
     # --- rubrique + recherche
     byyear = collections.OrderedDict()
     for p in posts:
@@ -691,6 +699,7 @@ def build(posts, pages, out, root=None):
 <p class="eyebrow">Philosophie · Management</p>
 <h1>Un espace rare où philosophie et management se rencontrent, où les évidences se confrontent et où le sens se cherche dans les <em>interstices du réel</em>.</h1>
 {follow_block(b, 'abo')}
+<p class="start-link">Nouveau ici ? <a href="{b}commencer-ici/">Commencez par ces huit textes →</a></p>
 </div>
 <div class="hero-art">{mosaic(posts, b)}
 <p>L’interstice : ce qui n’est pas complètement disponible.</p></div>
@@ -918,6 +927,7 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 .foot-name{margin:0 0 12px;font-family:var(--display);font-size:26px;font-weight:500;color:var(--ink)}
 .foot-in nav{flex:0 1 220px;display:flex;flex-direction:column;font-family:var(--ui);font-size:14px}
 .foot-in nav a{color:var(--ink);text-decoration:none;padding:10px 0}.foot-in nav a:hover{color:var(--accent)}
+.start-link{margin:18px 0 0;font-family:var(--ui);font-size:15px}.start-link a{color:var(--accent);font-weight:500}
 .foot-line a{color:inherit;text-decoration:underline;text-underline-offset:3px}.foot-line a:hover{color:var(--accent)}
 .foot-line{border-top:1px solid var(--rule);font-family:var(--ui);font-size:12px;color:var(--muted);padding:20px 0}
 .menu-chk,.menu-btn{display:none}
@@ -939,6 +949,7 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 .hero .eyebrow{order:1;margin:0 0 12px}.hero h1{order:2;font-size:27px;line-height:1.2;margin:0 0 24px}
 .hero-art{order:3;flex:none;min-width:0;margin:0 0 28px}.hero-art p{font-size:13px;margin-top:10px}
 .hero .follow{order:4;margin-top:0}
+.hero .start-link{order:5}
 .follow .row{flex-wrap:nowrap}.follow input{flex:1 1 auto;min-width:0;padding:0 12px}.follow button{padding:0 16px;flex:none}
 .follow-t,.follow label{font-size:16px}
 .feat-txt h2{font-size:32px}.art-title{font-size:36px}.prose{font-size:19px}.prose h2{font-size:28px}
