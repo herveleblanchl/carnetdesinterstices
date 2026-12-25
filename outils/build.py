@@ -374,10 +374,16 @@ def header(base, active=""):
     def a(href, label, key):
         cur = ' aria-current="page"' if key == active else ""
         return f'<a href="{href}"{cur}>{E(label)}</a>'
-    nav = [a(base, "Accueil", "home"), a(f"{base}{CAT_SLUG}/", "Carnet d’inspiration", "cat")]
-    for slug, label in PAGES_NAV:
-        nav.append(a(f"{base}{slug}/", label, slug))
-    nav.append(a(f"{base}penseurs/", "Penseurs", "penseurs"))
+    # ordre du menu : parcours du visiteur (la page de présentation « Le Carnet des Interstices » reste dans le pied de page)
+    lab = dict(PAGES_NAV)
+    nav = [a(base, "Accueil", "home")]
+    for key in ("commencer-ici", "cat", "atelier", "penseurs", "a-propos-about"):
+        if key == "cat":
+            nav.append(a(f"{base}{CAT_SLUG}/", "Carnet d’inspiration", "cat"))
+        elif key == "penseurs":
+            nav.append(a(f"{base}penseurs/", "Penseurs", "penseurs"))
+        elif key in lab:
+            nav.append(a(f"{base}{key}/", lab[key], key))
     return f"""<header class="site-header">
 <div class="wrap header-in">
 <a class="brand" href="{base}"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="0" y="0" width="12" height="28" fill="currentColor"/><rect x="16" y="0" width="12" height="12" fill="var(--accent)"/><rect x="16" y="16" width="12" height="12" fill="currentColor"/></svg><span>{E(SITE['name'])}</span></a>
@@ -575,6 +581,13 @@ def build(posts, pages, out, root=None):
         shutil.copytree(os.path.join(root, "images"), os.path.join(out, "images"),
                         ignore=shutil.ignore_patterns("*.txt", "*.md", ".*"))
     global OG_DEFAULT, CSS_V
+    # page « L'Atelier des interstices » : fichier HTML autonome déposé dans pages/atelier.html
+    atelier_src = os.path.join(root, "pages", "atelier.html") if root else ""
+    has_atelier = bool(atelier_src) and os.path.isfile(atelier_src)
+    if has_atelier and not any(s == "atelier" for s, _ in PAGES_NAV):
+        PAGES_NAV.insert(1, ("atelier", "L’Atelier"))
+    if has_atelier:
+        write(out, "atelier/index.html", open(atelier_src, encoding="utf-8").read())
     CSS_V = hashlib.md5(CSS.encode("utf-8")).hexdigest()[:8]
     OG_DEFAULT = (SITE["url"] + "/images/og-default.jpg"
                   if os.path.isfile(os.path.join(out, "images", "og-default.jpg")) else None)
@@ -733,13 +746,14 @@ def build(posts, pages, out, root=None):
     path = "index.html"
     b = ""
     top = posts[0]
+    atelier_link = (' · <a href="atelier/">Pour les managers : l’Atelier →</a>' if any(s == "atelier" for s, _ in PAGES_NAV) else "")
     h = head("", SITE["tagline"], path, b, None, False, jsonld_site()) + header(b, "home")
     h += f"""<section class="wrap hero">
 <div class="hero-t">
 <p class="eyebrow">Philosophie · Management</p>
 <h1>Un espace rare où philosophie et management se rencontrent, où les évidences se confrontent et où le sens se cherche dans les <em>interstices du réel</em>.</h1>
 {follow_block(b, 'abo')}
-<p class="start-link">Nouveau ici ? <a href="{b}commencer-ici/">Commencez par ces sept textes →</a></p>
+<p class="start-link">Nouveau ici ? <a href="{b}commencer-ici/">Commencez par ces sept textes →</a>{atelier_link}</p>
 </div>
 <div class="hero-art">{mosaic(posts, b)}
 <p>L’interstice : ce qui n’est pas complètement disponible.</p></div>
@@ -789,7 +803,7 @@ def build(posts, pages, out, root=None):
           f'<description>{E(SITE["tagline"])}</description>\n<language>fr-FR</language>\n'
           f'<lastBuildDate>{last}</lastBuildDate>\n' + items.replace("</item>", "</item>\n") + '</channel>\n</rss>\n')
     urls = [""] + [p["url"] for p in posts] + [pg["url"] for s, pg in pages.items() if s in [x for x, _ in PAGES_NAV] + [x for x, _ in LEGAL_PAGES]] \
-        + [CAT_SLUG + "/", "penseurs/"] + [f"penseurs/{slugify(n)}/" for n, _ in tlist]
+        + (["atelier/"] if any(s == "atelier" for s, _ in PAGES_NAV) else []) + [CAT_SLUG + "/", "penseurs/"] + [f"penseurs/{slugify(n)}/" for n, _ in tlist]
     write(out, "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
           + "".join(f"<url><loc>{SITE['url']}/{u}</loc></url>" for u in urls) + "</urlset>")
     write(out, "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE['url']}/sitemap.xml\n")
