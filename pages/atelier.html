@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L’Atelier des interstices · Carnet des interstices</title>
+<meta name="description" content="Une réflexion sur le management là où l’on accompagne des vies : vingt-quatre questions, chacune avec un pari, un raisonnement pas à pas et un regard sur demain.">
+<link rel="canonical" href="https://carnetdesinterstices.com/atelier/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Carnet des interstices"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="L’Atelier des interstices"><meta property="og:url" content="https://carnetdesinterstices.com/atelier/">
+<meta property="og:description" content="Une réflexion sur le management là où l’on accompagne des vies : vingt-quatre questions, chacune avec un pari, un raisonnement pas à pas et un regard sur demain.">
+<meta property="og:image" content="https://carnetdesinterstices.com/images/og-default.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Carnet des interstices" href="https://carnetdesinterstices.com/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F3EFE6;--ink:#1C1B18;--soft:#5E5A50;--field:#EAE4D6;--block:#1C1B18;--life:#7A2E22;--line:#C9C0AA;--pane:#F0EADC;--display:'Fraunces',Georgia,serif;--text:'Newsreader',Georgia,serif;--ui:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--ui);overflow-x:clip}
+section,footer{padding:clamp(40px,6vw,80px) max(5vw,18px)}
+section>div,footer>div{max-width:1080px;margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,7vw,52px);line-height:1.05;font-weight:600}
+h2{font-size:clamp(28px,5vw,38px);line-height:1.1;font-weight:600}
+.read{font-family:var(--text);font-size:19px;line-height:1.6}a{color:inherit;text-underline-offset:4px}
+.b{fill:var(--block)}.d{fill:var(--life)}svg{display:block;width:100%;height:auto}
+button{font:inherit;color:inherit;min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--life);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<a class="skip" href="#reflexion">Aller au contenu</a>
+<header class="sitehead"><div>
+<a class="brand" href="https://carnetdesinterstices.com/"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="11" height="28" fill="#1C1B18"/><rect x="15" width="13" height="13" fill="#7A2E22"/><rect x="15" y="17" width="13" height="11" fill="#1C1B18"/></svg>Carnet des interstices</a>
+<input type="checkbox" id="mn" class="menu-chk" aria-label="Ouvrir le menu"><label for="mn" class="menu-btn">Menu</label>
+<nav aria-label="Navigation principale"><a href="https://carnetdesinterstices.com/">Accueil</a><a href="https://carnetdesinterstices.com/commencer-ici/">Commencer ici</a><a href="https://carnetdesinterstices.com/carnet-dinspiration/">Carnet d’inspiration</a><a href="https://carnetdesinterstices.com/atelier/" aria-current="page">L’Atelier</a><a href="https://carnetdesinterstices.com/penseurs/">Penseurs</a><a href="https://carnetdesinterstices.com/a-propos-about/">À propos / About</a><a class="btn" href="https://carnetdesinterstices.com/carnet-dinspiration/#recherche">Rechercher</a></nav>
+</div></header>
+<main>
+
+<style>
+.hero{background:var(--field)}.hero>div{display:grid;gap:28px;align-items:center}
+@media(min-width:820px){.hero>div{grid-template-columns:5fr 6fr}}
+.hero p{margin-top:14px;max-width:34em}
+.go{display:inline-block;background:var(--ink);color:var(--bg);padding:11px 18px;text-decoration:none;font-weight:500}
+.hero label{display:block;font-weight:500;margin-top:18px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--life);cursor:pointer}
+.ends{display:flex;justify-content:space-between;color:var(--soft);font-size:15px}
+#say{font-size:21px;line-height:1.35;min-height:2.7em;margin-top:10px}
+</style>
+<section class="hero"><div>
+<div><h1>L'Atelier des interstices</h1>
+<p>Ce qui fait vivre une équipe se joue souvent entre les personnes.</p>
+<p><a class="go" href="#gestes">Partir de ma situation</a></p></div>
+<div><svg id="field" viewBox="0 0 600 450" role="img" aria-label="Des blocs sombres séparés par des espaces où circule un point bordeaux, qui figure la vie"></svg>
+<label for="gap">Écartez les blocs</label>
+<input id="gap" type="range" min="0" max="100" value="32" aria-describedby="say">
+<div class="ends"><span>Tout serré</span><span>Tout ouvert</span></div>
+<p id="say" class="read" aria-live="polite">Il reste de la place. Quelque chose circule.</p></div>
+</div></section>
+
+<style>
+.mv{display:grid;gap:8px 40px;padding:30px 0;border-top:1px solid var(--line)}
+@media(min-width:820px){.mv{grid-template-columns:4fr 7fr}}
+.mv h3{font-size:23px;line-height:1.25;font-weight:500}
+.mv .read,.lead{max-width:62ch}.mv .q{color:var(--life);font-size:20px;line-height:1.4;margin-top:12px}
+.mv button{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:4px;font-weight:500;margin-top:6px}
+.lead{margin:14px 0 26px;font-size:19px}.lead.fin{margin-bottom:0}#themes h2{margin-bottom:26px}
+.pas{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}@media(min-width:760px){.pas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pas li{background:var(--field);padding:16px;border-top:6px solid var(--block)}.pas li:nth-child(2){border-color:var(--life)}.pas b{display:block;font-weight:600;font-size:19px}.pas span{color:var(--soft);font-size:16px;line-height:1.35;display:block}
+.note{color:var(--soft);font-size:15px;margin-top:10px}
+#rv{margin-top:18px;color:var(--soft)}
+</style>
+<section id="reflexion"><div>
+<h2>Regarder entre</h2>
+<p class="read lead">Entre les personnes, entre les moments, entre la règle et la vie, il y a un espace. Une parole y passe, une confiance s'y construit, une idée y naît. C'est ce que j'appelle un interstice. Je vous propose d'y porter attention, car c'est souvent là que se joue le plus précieux : la qualité d'une vie.</p>
+<ol class="pas"><li><b>Une situation</b><span>Celle qui vous amène.</span></li><li><b>Un interstice</b><span>L'endroit où elle se joue.</span></li><li><b>Un cadre</b><span>Ce qui protège chacun.</span></li><li><b>Trois niveaux</b><span>Pour situer votre pratique.</span></li></ol>
+</div></section>
+
+
+
+
+<style>
+.pls{background:var(--field)}
+.pls h3{font-size:19px;font-weight:500;margin:26px 0 10px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button,.fa button,#any,#all{background:var(--bg);border:0;padding:9px 14px;text-align:left;line-height:1.3}
+.fa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:760px){.fa{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fa button{padding:14px;font-weight:500}
+.pls button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#find{width:100%;height:48px;border:0;padding:0 14px;font:inherit;background:var(--bg);color:var(--ink)}
+.res{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:34px;border-top:1px solid var(--soft);padding-top:18px}
+.res{display:block!important;margin-top:20px!important}.res p{max-width:60ch}.res #rt{font-size:26px;font-weight:600}.res #th1{margin-top:6px}.res #th2{color:var(--life);font-size:20px;line-height:1.4;margin-top:6px}#fa{margin-top:20px}.aut{display:grid;gap:8px;margin-top:26px}.aut label{font-weight:500}@media(min-width:760px){.aut{grid-template-columns:1fr auto;align-items:end}.aut label{grid-column:1/-1}}.res div{display:flex;flex-wrap:wrap;gap:8px}
+.gr{display:grid;gap:12px;margin-top:18px}
+@media(min-width:680px){.gr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gr button{background:var(--bg);border:0;padding:0 0 16px;text-align:left;display:flex;flex-direction:column;gap:14px;line-height:1.3}.gr button>span{padding:0 16px}.gr svg{background:var(--pane)}
+.gr b{display:block;font-weight:600;font-size:21px;margin:0}.gr span span{display:block;color:var(--soft)}.gr b{line-height:1.25}
+dialog{border:0;padding:20px;width:min(600px,calc(100vw - 24px));max-height:92vh;overflow:auto;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(28,27,24,.72)}
+ul.read{margin:6px 0 0;padding-left:20px}ul.read li{margin-top:8px}.ge .ob{margin-top:16px}#draw{margin:16px 0 0;background:var(--field)}#draw svg{max-width:380px;margin:auto}#pol{text-align:center;color:var(--soft);margin-top:8px}details{border-block:1px solid var(--line);margin-top:20px}summary{padding:14px 0;font-weight:600;cursor:pointer}details[open]{padding-bottom:18px}details h4:first-of-type{margin-top:4px}#syn{background:var(--bg);padding:22px 20px;margin-top:14px}#syn h3{margin:0;font-size:23px}#syn p.sk{margin:0 0 4px;color:var(--soft);font-size:15px}#syn p{margin-top:12px;max-width:66ch}#dt p{font-family:var(--text)}.pa{fill:var(--field)}
+.m{fill:var(--ink)}.k{fill:none;stroke:var(--block);stroke-width:3}.g{fill:var(--line)}
+.say{font-size:20px;line-height:1.4;margin-top:10px}
+#fam{color:var(--soft);font-size:15px}
+dialog h3{font-size:26px;line-height:1.2;font-weight:500;margin:4px 0 12px}
+dialog h4{font-size:17px;font-weight:600;margin:20px 0 4px}
+.ge{background:var(--field);padding:14px 16px;margin-top:18px}.ge h4{margin-top:0}
+.top{display:grid;gap:14px;margin-top:8px}@media(min-width:520px){.top{grid-template-columns:200px 1fr;align-items:center}}#draw#draw{margin:0}#draw#draw svg{max-width:250px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:3px}.tabs button{border:0;background:var(--field);font-weight:500;padding:12px 8px}.tabs [aria-pressed=true]{background:var(--block);color:#F3EFE6}.suite{width:100%;border:0;background:var(--life);color:#F3EFE6;font-weight:600;font-size:18px;padding:14px;margin-top:24px}dialog .h2{font-size:20px;margin:24px 0 0}
+.dem>.cad,.dem>.w{grid-column:1/-1;display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:start}.dem>.cad{background:var(--ink);color:var(--bg);padding:16px 14px}.dem .cad svg,.dem .w svg{margin:2px 0 0}
+.pari{background:var(--ink);color:var(--bg);padding:16px 18px;margin-top:20px}.pari h4{margin:0;font-size:15px}.pari p{font-size:23px;line-height:1.25;font-weight:500;margin-top:4px}
+.fil{list-style:none;margin:24px 0 0;padding:0 0 0 30px;position:relative;display:grid;gap:22px}
+.fil::before{content:"";position:absolute;left:8px;top:10px;bottom:0;border-left:3px solid var(--block)}
+.fil li{position:relative}.fil li::before{content:"";position:absolute;left:-28px;top:5px;width:15px;height:15px;background:var(--block)}
+.fil .it::before{border-radius:50%;background:var(--life);width:19px;height:19px;left:-30px}
+.fil h4{margin:0;font-size:16px;font-weight:600}.fil p{font-size:18px;line-height:1.5;margin-top:3px}
+.fil .it{background:var(--field);padding:12px 14px;margin-left:-4px}.fil .it::before{left:-26px;top:14px}
+.dem .et{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:3px}.dem .et li{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:center;padding:10px 12px 10px 8px;background:var(--pane)}.dem .et li::before{display:none}.dem .et .ok{background:var(--field)}.et b{font-weight:600;font-size:15px}.dem .et p,.dem .et li:last-child p{font:400 17px/1.45 var(--text);margin:1px 0 0}
+.dem{display:grid;grid-template-columns:1fr 1fr;gap:16px 4px;margin:14px 0 0}.dem>div{position:relative;padding:12px}.dem b{display:block;font-weight:600;font-size:15px}.dem svg{width:38px;margin-bottom:7px}.dem p{font-size:16px;line-height:1.38;margin:2px 0 0}
+.dem>.nvx{grid-column:1/-1;padding:4px 0 0}.dem .gt{font-size:17px;margin-bottom:8px}.dem p.avis{color:var(--soft);font-size:15px;margin-top:8px}.d1{background:var(--field)}.d2{grid-column:1/-1;border:2px solid var(--life);background:var(--bg);display:grid;grid-template-columns:38px 1fr;gap:13px;align-items:center}.d2 svg{margin:0}.d3{grid-column:1/-1;background:var(--field)}
+.d2::before,.d3::before{content:"";position:absolute;left:50%;top:-14px;transform:translateX(-50%);border:9px solid transparent;border-top:10px solid var(--life);border-bottom:0}
+.dem .et svg{width:58px;margin:0}.dem>.d3{background:none;padding:12px 0 0}.dem .gk{grid-column:1/-1;color:var(--soft);margin:0;font-size:15px}
+.dem{z-index:1;position:relative}#more{margin-top:22px}.art{margin-top:24px;font-size:16px;border-left:0}.art h4{margin:0 0 6px}.art .read{font-size:20px;line-height:1.4;margin-bottom:6px}.pa2 p{font-family:var(--text)}.fil .pa2::before{border-radius:50%;background:var(--life)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:20px}
+.bar button{background:none;border:1px solid var(--line);padding:0 16px}
+@media(max-width:679px){.gr{grid-template-columns:1fr 1fr}.gr button>span{padding:0 11px}.gr b{font-size:17px;hyphens:manual}.gr span span{font-size:14px}}
+@media(min-width:980px){.gr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rs{margin-top:22px;display:grid;gap:22px}.rs .def{font-size:19px;line-height:1.5;border-left:6px solid var(--life);padding-left:14px}.rs .def b{display:block;font-family:var(--ui);font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--life);margin-bottom:4px}
+.rs h4{margin:0;font-family:var(--ui);font-size:15px;font-weight:600}.rs .sec{color:var(--life);text-transform:uppercase;letter-spacing:.04em;font-size:14px}.rs p{font-size:18px;line-height:1.5;margin-top:4px}.rs .def span{font-family:var(--text)}
+.duo{display:grid;gap:4px}@media(min-width:620px){.duo{grid-template-columns:1fr 1fr}}.duo>div{background:var(--field);padding:14px 16px;border-top:6px solid var(--block)}.duo>div:nth-child(2){border-color:var(--life)}
+.aut2{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:14px}.aut2 li{border-left:3px solid var(--line);padding-left:14px}.aut2 b{font-family:var(--display);font-weight:500;font-size:20px}.aut2 i{color:var(--soft);font-size:15px;margin-left:8px;font-family:var(--text)}.aut2 p{margin-top:2px}
+.diff{background:var(--field);padding:14px 16px}.env{border-top:3px solid var(--life);padding-top:12px}.env .mi{font-size:16px;color:var(--soft)}.env .mi b{color:var(--ink);font-weight:600}.env .mi a{color:var(--life)}.dem>.plein{grid-column:1/-1}.pa3{border-top:3px solid var(--life);padding-top:12px}
+.qe{margin:6px 0 0;padding-left:22px;display:grid;gap:10px;font-size:18px;line-height:1.5;font-family:var(--text)}.nvx .qe{margin-bottom:6px}#tr{color:var(--soft);font-size:16px;margin-top:6px}
+.ac{border-top:1px solid var(--line)}.ac>.acs{margin:0;padding:14px 0 4px;min-height:0;color:var(--life)!important;font-size:14px}.ac{border-top:1px solid var(--line);margin-top:6px}.ac>summary{list-style:none;cursor:pointer;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;-webkit-tap-highlight-color:transparent}
+.ac>summary::-webkit-details-marker{display:none}.ac>summary::after{content:"+";font-family:var(--ui);font-size:26px;font-weight:300;color:var(--life);line-height:1}.ac[open]>summary::after{content:"–"}
+#dlg .ac>summary{color:var(--ink);font-size:15px}.ac>:not(summary){margin-bottom:16px}.ac[open]>summary{min-height:46px}
+.rs{gap:14px}.simple{color:var(--soft)}.sch{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;margin-top:4px}
+#esv svg{width:100%;display:block}#esv rect{fill:#E3DCCB;stroke:var(--bg);stroke-width:2;transition:fill .2s}#esv rect.on{fill:var(--life)}#esv rect.on2{fill:#B8695A}#esv circle{fill:var(--ink)}
+.leg{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-family:var(--ui);font-size:14px;line-height:1.25}.leg li{display:flex;gap:8px;align-items:center;color:var(--soft);font-size:14px}.leg li::before{content:"";width:12px;height:12px;background:#E3DCCB;flex:none}
+.leg li.on{color:var(--ink);font-weight:600}.leg li.on::before{background:var(--life)}.leg li.on2{color:var(--ink);font-weight:600}.leg li.on2::before{background:#B8695A}
+.emi{display:grid;gap:8px;margin-top:12px}.emi>div{background:var(--field);padding:10px 14px;border-left:5px solid var(--life)}.emi>div:nth-child(2){border-color:#B8695A}.emi b{font-family:var(--ui);font-size:16px}.emi p{margin:2px 0 0;font-size:18px;line-height:1.45}
+.cxl{font-family:var(--ui);font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin-top:14px}.cxt{margin-top:2px}
+.tabs{position:sticky;top:-20px;z-index:6;background:var(--bg);padding:26px 0 5px;margin-top:0;box-shadow:0 1px 0 var(--line)}
+#dlg{scroll-padding-top:90px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@keyframes sheet{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}@keyframes swap{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+#dlg[open]{animation:sheet .28s ease-out}#dlg.sw>:not(.bar){animation:swap .26s ease-out}
+#dlg .bar button{flex:1 1 140px;min-height:52px;font-size:17px;background:var(--bg);color:var(--ink);text-align:center;line-height:1.2;touch-action:manipulation}#dlg .bar #next{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}#dlg .bar #close{flex:0 1 38%}#dlg .bar #next{flex:1 1 55%}
+@media(max-width:640px){#dlg{padding:14px 18px 0;font-size:18px}#dlg p,#dlg li{font-size:18px}#dlg h3{font-size:24px}#dlg .top{grid-template-columns:84px 1fr!important;gap:14px;align-items:center}#dlg #draw#draw svg{max-width:84px}#draw{margin:0!important;background:none!important}#dlg .pari{margin-top:12px;padding:14px 16px}#dlg .pari p{font-size:21px}
+.sch{grid-template-columns:140px 1fr;gap:12px}#dlg .bar{margin:18px -18px 0;padding:10px 18px max(10px,env(safe-area-inset-bottom))}}
+</style>
+<section class="pls" id="gestes"><div>
+<h2>Qu'est-ce qui vous amène ?</h2>
+<div class="fa" id="fa"></div>
+<div class="res"><p id="rt" aria-live="polite"></p><p id="th1" class="read"></p><p id="th2" class="read"></p></div>
+<div class="gr" id="gr"></div>
+<div class="aut"><label for="find">Chercher un mot</label><input id="find" type="search" placeholder="proches, absence, réunion…" autocomplete="off"><button id="any">Tirer une question au hasard</button></div>
+<p class="note"><b>Cette page aide à réfléchir, pas à décider.</b> Elle ne remplace ni une procédure, ni un protocole, ni un signalement, ni un avis médical ou juridique. En cas de doute sur la sécurité, la procédure de votre organisation passe toujours en premier. <span id="cr" hidden></span></p>
+</div></section>
+<dialog id="dlg" aria-labelledby="dn"><p id="fam"></p><div class="top"><div id="draw"></div><div><h3 id="dn"></h3><p id="tr"></p></div></div>
+<div class="pari"><h4>Le pari</h4><p id="w0"></p></div>
+<div class="tabs"><button id="t1" aria-pressed="true">Comprendre</button><button id="t2" aria-pressed="false">Regarder demain</button></div>
+<div id="p1"><div class="rs"><p class="def"><b>L'interstice ici</b><span id="ici"></span></p>
+<div class="duo"><div><h4 id="f0n"></h4><p id="f0t"></p></div><div><h4 id="f1n"></h4><p id="f1t"></p></div></div>
+<div class="ac" id="ac1"><h4 class="acs">Ce que disent les chercheurs</h4><ul class="aut2" id="ch"></ul></div>
+<div class="ac" id="ac2"><h4 class="acs">L'environnement</h4>
+<p class="simple">Aucune situation ne se joue seule. Autour d'elle, sept milieux l'entourent, du plus proche au plus large. Les deux en couleur pèsent le plus ici.</p>
+<div class="sch"><div id="esv"></div><ol id="eleg" class="leg"></ol></div>
+<div id="emi" class="emi"></div>
+<p class="cxl">Concrètement</p><p id="cx" class="cxt"></p>
+<p class="mi"><a href="#milieu" id="lm">Explorer les sept milieux</a></p></div>
+<div class="ac" id="ac3"><h4 class="acs">Ce qui reste difficile</h4><p id="df"></p></div>
+<div class="ac" id="ac4"><h4 class="acs">Questions à emporter</h4><ol class="qe" id="qe"></ol></div></div>
+
+<div class="art"><h4>Dans le Carnet</h4><p id="ci" class="read"></p><p id="da"></p></div><p id="rv" hidden></p>
+<button id="go2" class="suite">Et si, demain, vous regardiez par là ?</button></div>
+<div id="p2" hidden><h4 class="h2">Et si, demain, vous regardiez par là ?</h4><div class="dem"><div class="cad"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l14 5v11c0 9-6 15-14 18c-8-3-14-9-14-18v-11z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M13 20l5 5l9-10" fill="none" stroke="currentColor" stroke-width="3"/></svg><div><b>Là où l'interstice s'arrête</b><p id="m0"></p></div></div>
+<div class="nvx"><b class="gt">Trois choses à observer, sans rien changer</b><ol class="qe" id="ob"></ol></div>
+<div class="nvx"><b class="gt">Dans votre situation, l'interstice est-il plutôt…</b><ul class="et"><li><svg viewBox="0 0 60 40" aria-hidden="true"><rect class="b" x="13.5" y="6" width="16" height="28"/><rect class="b" x="30.5" y="6" width="16" height="28"/></svg><div><b>Resserré</b><p id="e0"></p></div></li><li class="ok"><svg viewBox="0 0 60 40" aria-hidden="true"><rect class="b" x="6" y="6" width="16" height="28"/><rect class="b" x="38" y="6" width="16" height="28"/><circle class="d" cx="30" cy="20" r="5" opacity="1"/></svg><div><b>Vivant</b><p id="e1"></p></div></li><li><svg viewBox="0 0 60 40" aria-hidden="true"><rect class="b" x="0" y="6" width="9" height="28"/><rect class="b" x="51" y="6" width="9" height="28"/><circle class="d" cx="30" cy="20" r="5" opacity="0.3"/></svg><div><b>Dilaté</b><p id="e2"></p></div></li></ul><p class="avis">Ces trois états décrivent une façon de faire, pas une personne. Ils servent à regarder la situation, pas à la juger.</p></div>
+<div class="d1 plein"><b>À analyser avec</b><p id="m2"></p></div>
+<p class="gk">Une question à partager : <span id="s3"></span></p></div></div>
+<div class="cp"><button id="copy" type="button">Copier cette question pour mon équipe</button><p id="cpm" role="status" aria-live="polite"></p><textarea id="cpt" readonly rows="6" hidden aria-label="Texte de la question à copier"></textarea></div>
+<div class="bar"><button id="close">Fermer</button><button id="next">Question suivante</button></div></dialog>
+
+
+
+<style>
+.mil{background:var(--block);color:#F3EFE6}.mil .two{display:grid;gap:30px;margin-top:24px}
+@media(min-width:820px){.mil .two{grid-template-columns:1fr 1fr;align-items:start}}
+.mil .read p+p{margin-top:12px}.mil .read{max-width:62ch}
+#ring rect{fill:#4A463C;stroke:var(--block);stroke-width:4;cursor:pointer;transition:fill .25s}
+#ring rect.on{fill:#F3EFE6}#ring circle{fill:#D98672;pointer-events:none}
+#ring svg{max-width:440px;margin:auto}
+#lay{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
+#lay button{background:none;border:1px solid currentColor;padding:0 14px}
+#lay button[aria-pressed=true]{background:#F3EFE6;color:#1C1B18}
+#lt{background:#F3EFE6;color:#1C1B18;padding:22px 20px;min-height:19em}
+#lt h3{font-size:17px;font-weight:600;color:#7A2E22}#lt p{margin-top:12px;font-size:18px;line-height:1.5}#lt .ph{font-size:25px;line-height:1.25;font-weight:500;margin-top:6px}.li{margin-top:16px}
+@media(min-width:820px){.mil .two{grid-template-columns:1fr 1fr;grid-template-areas:"i r" "t r";grid-template-rows:auto 1fr;gap:26px 50px}.ia{grid-area:i}.ra{grid-area:r}.ta{grid-area:t}#lt{padding:28px;min-height:17em}#lt .ph{font-size:28px}}
+</style>
+<section class="mil" id="milieu"><div>
+<h2>Et tout autour ?</h2>
+<div class="two"><div class="read ia"><p>Au centre, une vie qui nous est confiée. Autour, tout ce qui agit sur elle et sur ceux qui l'accompagnent : c'est son environnement. L'équipe en dépend, et elle le transforme aussi.</p></div>
+<div class="ra"><div id="ring"></div><div id="lay"></div></div>
+<div class="ta"><div id="lt" aria-live="polite"></div><p class="li"><a href="https://carnetdesinterstices.com/2026/11/28/le-management-a-t-il-un-environnement/">Dans le Carnet : Le management a-t-il un environnement ?</a></p></div>
+</div></div></section>
+
+<style>
+.suite-carnet{background:var(--bg)}.suite-carnet h2{margin-bottom:10px}
+.suite-carnet .read{max-width:62ch}
+.liens{display:grid;gap:12px;margin-top:26px}@media(min-width:760px){.liens{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.liens a{display:block;background:var(--field);padding:18px 18px 20px;text-decoration:none;border-top:6px solid var(--ink);min-height:48px}
+.liens a:nth-child(2){border-color:var(--life)}
+.liens a b{display:block;font-family:var(--display);font-weight:400;font-size:22px;line-height:1.25}
+.liens a span{display:block;font-family:var(--text);font-size:18px;line-height:1.4;color:var(--soft);margin-top:6px}
+.liens a:hover b{color:var(--life)}
+</style>
+<section class="suite-carnet" id="carnet"><div>
+<h2>Poursuivre dans le Carnet</h2>
+<p class="read">Chaque question de cette page prolonge un ou plusieurs textes du Carnet des Interstices. Vous les retrouvez au bas de chaque question, et vous pouvez aussi lire le Carnet à votre rythme.</p>
+<div class="liens">
+<a href="https://carnetdesinterstices.com/carnet-dinspiration/"><b>Lire les articles</b><span>Tous les textes du Carnet, classés par date.</span></a>
+<a href="https://carnetdesinterstices.com/commencer-ici/"><b>Par où commencer</b><span>Sept textes pour entrer dans le Carnet.</span></a>
+<a href="https://carnetdesinterstices.com/newsletter/"><b>Recevoir chaque nouvel article</b><span>Un e-mail par parution, pas de publicité.</span></a>
+</div>
+</div></section>
+
+<style>
+.ens{background:#1C1B18;color:#F3EFE6}.ens p{margin-top:12px;max-width:60ch}
+.ens .mail{font-size:20px;overflow-wrap:anywhere}
+footer{padding-block:28px}footer>div{display:flex;flex-wrap:wrap;gap:6px 24px}footer a{padding:10px 0}
+</style>
+<section class="ens" id="retours"><div>
+<h2>Une piste vous résiste ?</h2><p>Une objection, un contre-exemple ou une observation peuvent déplacer cette réflexion. Merci de ne nommer ni personne ni lieu.</p>
+<p class="mail"><a href="mailto:contact@carnetdesinterstices.com">contact@carnetdesinterstices.com</a></p>
+</div></section>
+</main>
+<footer><div><a href="https://carnetdesinterstices.com/">Le Carnet des Interstices</a><a href="https://carnetdesinterstices.com/le-carnet-des-interstices/">Présentation</a><a href="https://carnetdesinterstices.com/carnet-dinspiration/">Tous les articles</a><a href="https://carnetdesinterstices.com/newsletter/">Newsletter</a><a href="https://carnetdesinterstices.com/mentions-legales/">Mentions légales</a><a href="https://carnetdesinterstices.com/confidentialite/">Confidentialité</a></div></footer>
+
+<style>
+/* ===== Mise au format du Carnet + lisibilité smartphone ===== */
+#field .b{fill:#7D786A}
+#field .d{fill:#7A2E22}
+html{-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;letter-spacing:-.01em}
+h1{font-size:clamp(38px,8vw,56px);line-height:1.08}h2{font-size:clamp(29px,6vw,40px);line-height:1.12}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:12px 16px;z-index:50}.skip:focus{left:8px}
+.sitehead{border-bottom:1px solid var(--ink);padding:14px max(5vw,18px) 6px}
+.sitehead>div{max-width:1080px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:0 30px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-size:22px;color:var(--ink);text-decoration:none;min-height:44px}
+.brand svg{width:26px;height:26px}
+.sitehead nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:15px}
+.sitehead nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+.sitehead nav a:hover{border-bottom-color:var(--life)}.sitehead nav a[aria-current]{color:var(--life);border-bottom-color:var(--life)}
+.ends,.note,#fam{font-size:16px}
+#say{font-style:italic;font-size:22px}
+.mv h3,.pas b,.gr b,.fil h4{font-family:var(--display)}
+.mv h3{font-size:25px;font-weight:400}.mv .q{font-style:italic;font-size:21px}
+.pas b{font-weight:400;font-size:21px}.pas span{font-size:17px}
+.fa button,.ch button,#any,#all,.tabs button,.bar button,#lay button{font-family:var(--ui);font-size:16px;min-height:48px}
+.res #rt{font-family:var(--display);font-weight:400;font-size:28px}
+.res #th2{font-style:italic;font-size:21px}
+.gr b{font-weight:400;font-size:22px;line-height:1.25;margin-top:2px}
+.gr span span{font-family:var(--text);font-size:17px;color:var(--soft);line-height:1.4}
+#find{font-family:var(--ui);font-size:17px;height:52px;border:1px solid var(--line)}
+input[type=range]{height:48px}
+/* fenêtre d'une question */
+#dlg{font-family:var(--text);font-size:19px;line-height:1.55}
+#dlg #fam{font-family:var(--ui);font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--life)}
+#dlg h3{font-size:30px;font-weight:400;line-height:1.18;margin:4px 0 6px}
+#dlg h4,#dlg summary{font-family:var(--ui);font-size:14px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+#dlg .fil h4{color:var(--life)}
+#dlg .fil p,#dlg p,#dlg li{font-size:19px;line-height:1.55}
+#dlg .pari h4{color:#D9CFB8}#dlg .pari p{font-family:var(--display);font-size:24px;line-height:1.3;font-weight:400}
+#dlg .tabs button{font-weight:600}
+#dlg .dem b{font-family:var(--ui);font-size:16px}
+#dlg .suite{font-family:var(--ui);font-size:18px;min-height:56px}
+#dlg .bar{position:sticky;bottom:0;z-index:50;isolation:isolate;background:var(--bg);box-shadow:0 -10px 14px -6px var(--bg);margin:24px -20px 0;padding:12px 20px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+
+#lt h3{font-family:var(--ui);font-size:15px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--life)}
+#lt .ph{font-family:var(--display);font-weight:400}
+.mil a,.ens a{text-decoration-thickness:1px}
+.ens .mail{font-size:22px}
+footer{font-size:16px;background:var(--field);border-top:1px solid var(--ink)}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:679px){
+ body{font-size:17px}
+ .sitehead nav{gap:0 16px;font-size:15px}
+ .gr{grid-template-columns:1fr}
+ .gr button>span{padding:0 16px}.gr svg{max-height:120px}
+ .res #rt{font-size:26px}
+ .pas{grid-template-columns:1fr 1fr}
+ .mv{padding:26px 0}.mv button{min-height:48px;padding-right:12px}
+ #lt{min-height:0}
+ .mil .two{gap:22px}
+ #ring svg{max-width:300px}
+}
+@media(max-width:640px){
+ #dlg{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;padding:18px 20px 0;overflow-y:auto}
+ #dlg h3{font-size:27px}
+ .top{grid-template-columns:1fr!important}#draw#draw svg{max-width:200px}
+ .dem{grid-template-columns:1fr}.dem>div{padding:12px 10px}
+}
+@media(prefers-contrast:more){:root{--soft:#3E3B34;--line:#8A8372}}
+</style>
+<style>
+#field .b{fill:#57534A}
+#dlg .cp{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+#copy{width:100%;background:none;border:1px solid var(--ink);font-family:var(--ui);font-size:17px;font-weight:500;min-height:52px;padding:0 16px}
+#copy:hover{background:var(--ink);color:var(--bg)}
+#cpm{font-family:var(--ui);font-size:15px;color:var(--soft);margin-top:10px}
+#cpt{width:100%;margin-top:10px;font:16px/1.45 var(--text);border:1px solid var(--line);padding:10px;background:var(--field);color:var(--ink)}
+@media(max-width:679px){</style>
+<style>.sitehead nav a.btn{background:var(--ink);color:var(--bg);padding:0 16px;border-bottom:0;margin-left:6px}.sitehead nav a.btn:hover{background:var(--life)}@media(max-width:679px){.sitehead nav a.btn{margin-left:0}}</style>
+<style>
+.menu-chk,.menu-btn{display:none}
+@media(max-width:720px){
+.sitehead{padding:10px 20px}
+.sitehead>div{gap:0 16px}
+.brand{flex:1 1 0;min-width:0;font-size:20px}
+.menu-btn{margin-left:auto;flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);font-family:var(--ui);font-size:16px;font-weight:500;cursor:pointer}
+.menu-chk{position:absolute;opacity:0;width:1px;height:1px;display:block}
+.menu-chk:focus-visible+.menu-btn{outline:3px solid var(--life);outline-offset:2px}
+.menu-chk:checked+.menu-btn{background:var(--ink);color:var(--bg)}
+.sitehead nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;margin-top:8px;border-top:1px solid var(--line)}
+.menu-chk:checked~nav{display:flex}
+.sitehead nav a{padding:6px 0;min-height:48px;border-bottom:1px solid var(--line)}
+.sitehead nav a.btn{margin:14px 0 6px;justify-content:center;border-bottom:0}
+}
+</style>
+<!-- CONTENU : tout le texte modifiable de l'atelier est dans ce bloc -->
+<script type="application/json" id="contenu">{
+ "version": "2026-12-25",
+ "cadres_relus": "2026-12",
+ "themes": [
+  {
+   "id": "personnes",
+   "nom": "Entre les personnes",
+   "intro": "Ce que nous réalisons, ce ne sont pas des produits. Ce sont des vies, qui se vivent le plus souvent entre deux personnes.",
+   "question": "Comment manager lorsque l'essentiel n'est pas un résultat, mais quelqu'un ?"
+  },
+  {
+   "id": "temps",
+   "nom": "Entre les temps",
+   "intro": "Entre deux tâches, une parole se dit parce que personne ne l'attendait. Un oubli s'y loge aussi.",
+   "question": "À quoi reconnaît-on un espace à protéger d'un manque à combler ?"
+  },
+  {
+   "id": "regle",
+   "nom": "Entre la règle et la vie",
+   "intro": "Une vie confiée n'est jamais entièrement à notre disposition. C'est ce que j'appelle sacré : ce devant quoi l'organisation accepte de ralentir.",
+   "question": "Que reste-t-il de cette retenue un lundi matin, quand le planning est incomplet ?"
+  },
+  {
+   "id": "soi",
+   "nom": "Entre soi et sa fonction",
+   "intro": "On situe le manager au-dessus, parfois à côté. J'essaie de le penser entre.",
+   "question": "Est-ce un style, ou seulement une manière d'être attentif ?"
+  }
+ ],
+ "questions": [
+  {
+   "id": "dire-le-fait",
+   "theme": "personnes",
+   "titre": "Peut-on dire ce qui s'est passé sans dire qui est l'autre ?",
+   "pari": "Parler d'un acte sans enfermer la personne dans cet acte.",
+   "contexte": "Dans une équipe où l'on se parle franchement, un fait suffit. Là où une sanction récente est encore dans les mémoires, le même fait s'entend comme une menace.",
+   "textes": [
+    "Paul Ricœur | La mémoire, l'histoire, l'oubli (2000)",
+    "Erving Goffman | Les rites d'interaction (1967)"
+   ],
+   "citation_carnet": "Une parole bienveillante peut être ferme, une décision bienveillante peut être exigeante.",
+   "articles": [
+    {
+     "titre": "La bienveillance : vertu ou injonction silencieuse ?",
+     "lien": "https://carnetdesinterstices.com/2025/10/16/la-bienveillance-vertu-ou-injonction-silencieuse/"
+    },
+    {
+     "titre": "La gentillesse en management : faiblesse ou force cachée ?",
+     "lien": "https://carnetdesinterstices.com/2025/12/23/la-gentillesse-en-management-faiblesse-ou-force-cachee/"
+    }
+   ],
+   "cadre": "Un manquement grave, une mise en danger ou des faits répétés relèvent de la procédure prévue et des ressources humaines, pas d'un simple échange.",
+   "trop_serre": "La procédure remplace l'échange. Tout écart reçoit la même réponse, quel que soit son contexte.",
+   "vivant": "Le fait est repris rapidement et tracé si nécessaire. L'explication de la personne est entendue avant la décision.",
+   "trop_ouvert": "L'écart est connu et toléré. Rien n'est dit, ni tracé.",
+   "a_analyser_avec": "Votre hiérarchie et les ressources humaines.",
+   "question_a_partager": "Mes précautions protègent-elles l'autre, ou moi ?",
+   "mots_recherche": [
+    "Des tensions",
+    "Mon autorité"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "Comment recadrer sans braquer ?",
+   "ici": "Entre l'acte et la personne, il y a un écart. Aucune règle ne le prévoit, mais c'est lui qui permet de parler de l'un sans atteindre l'autre. Il se tient dans la phrase prononcée, au moment où le fait est nommé.",
+   "fermer": [
+    [
+     "En diluant",
+     "On entoure le fait de tant de précautions qu'il disparaît. L'autre sent qu'on lui cache quelque chose et cesse de penser à ce qu'il a fait. Il se demande ce que l'on pense de lui."
+    ],
+    [
+     "En assignant",
+     "On passe du fait à la personne : « ce matin, vous êtes arrivé à 9 h 15 » devient « vous n'êtes pas fiable ». Un acte peut être corrigé, une identité se défend."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Paul Ricœur",
+     "philosophe",
+     "On peut tenir quelqu'un pour responsable d'un acte tout en lui reconnaissant qu'il vaut plus que cet acte. C'est la condition pour qu'il puisse changer."
+    ],
+    [
+     "Erving Goffman",
+     "sociologue",
+     "Devant les autres, chacun défend l'image qu'il donne de lui. Un reproche touche cette image, et les deux personnes travaillent ensemble à la sauver."
+    ],
+    [
+     "John Austin",
+     "philosophe du langage",
+     "Certaines phrases ne décrivent pas : elles agissent. Dire un écart à quelqu'un change déjà la relation."
+    ]
+   ],
+   "difficile": "Une parole qui ne coûte rien n'est pas prise au sérieux. Une parole qui blesse l'identité n'est pas entendue. Jusqu'où un reproche peut-il toucher l'image de soi sans toucher à la dignité ?",
+   "questions_emporter": [
+    "Dans ma dernière conversation de ce type, à quel moment la phrase a-t-elle cessé de parler de l'acte pour parler de la personne ?",
+    "Qu'apprend l'équipe de la façon dont un écart est traité, même quand elle n'y assiste pas ?",
+    "Qu'est-ce qui, dans ma place, rend ma parole plus lourde que je ne l'ai voulu ?"
+   ],
+   "observer": [
+    "La part de l'entretien consacrée au fait lui-même, par rapport à celle des précautions ou des jugements.",
+    "Les mots employés pour parler de l'acte : décrivent-ils ce qui s'est passé, ou ce que la personne serait ?",
+    "La réponse de l'autre : reprend-il le fait, ou se défend-il sur ce qu'il est ?"
+   ],
+   "milieux_en_jeu": [
+    3,
+    1
+   ]
+  },
+  {
+   "id": "messages",
+   "theme": "personnes",
+   "titre": "Qui occupe l'espace entre deux personnes qui ne se parlent plus ?",
+   "pari": "Un tiers peut rouvrir un lien, ou s'installer dans la place qu'il laisse vide.",
+   "contexte": "Une petite équipe se croise chaque jour. Des équipes de jour et de nuit peuvent ne jamais se voir : le tiers y est parfois le seul lien.",
+   "textes": [
+    "Georg Simmel | Sociologie (1908)",
+    "Crozier et Friedberg | L'acteur et le système (1977)"
+   ],
+   "citation_carnet": "Le passeur facilite la circulation ; il peut aussi en devenir le gardien.",
+   "articles": [
+    {
+     "titre": "Ceux qui font les ponts entre les mondes",
+     "lien": "https://carnetdesinterstices.com/2026/11/14/ceux-qui-font-les-ponts-entre-les-mondes-2/"
+    },
+    {
+     "titre": "Le déséquilibre de résonance : quand une seule voix finit par couvrir toutes les autres",
+     "lien": "https://carnetdesinterstices.com/2026/11/21/le-desequilibre-de-resonance-quand-une-seule-voix-finit-par-couvrir-toutes-les-autres/"
+    }
+   ],
+   "cadre": "Un conflit qui touche à la sécurité ou à la santé, ou qui évoque un harcèlement, se signale et se traite sans délai, selon la procédure prévue.",
+   "trop_serre": "Tout échange passe par la hiérarchie. Les professionnels ne règlent plus rien directement.",
+   "vivant": "Les transmissions sont garanties. Les désaccords de travail se traitent entre intéressés, avec un recours possible.",
+   "trop_ouvert": "Le désaccord perturbe les transmissions, et personne n'est chargé d'intervenir.",
+   "a_analyser_avec": "L'encadrement de proximité et les ressources humaines.",
+   "question_a_partager": "Que se passerait-il entre eux si je n'étais plus là ?",
+   "mots_recherche": [
+    "Des tensions"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "Mon équipe ne se parle plus",
+   "ici": "Entre deux professionnels qui ne s'adressent plus directement la parole, il reste un espace. Il se remplit de ce qui passe désormais par un tiers : mots rapportés, transmissions, messages écrits. Ce tiers est souvent le manager.",
+   "fermer": [
+    [
+     "En devenant le passage obligé",
+     "Plus les messages transitent par vous, moins ils circulent entre les intéressés. Le lien direct est remplacé par une relation avec vous."
+    ],
+    [
+     "En laissant le silence s'installer",
+     "Chacun s'adapte à l'absence de l'autre. Le désaccord perturbe les transmissions et plus personne n'est chargé de l'aborder."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Georg Simmel",
+     "sociologue",
+     "Quand un tiers entre dans une relation à deux, tout change. Il peut réconcilier, séparer, ou tirer avantage du désaccord, parfois sans l'avoir voulu."
+    ],
+    [
+     "Crozier et Friedberg",
+     "sociologues des organisations",
+     "Le pouvoir vient de ce que l'on maîtrise ce dont les autres ont besoin. Celui qui sait ce que les autres ignorent est mieux placé."
+    ]
+   ],
+   "difficile": "Le manager ne peut pas ne pas être au milieu. Mais qu'est-ce qui sépare un médiateur d'un intermédiaire dont les autres dépendent ? Peut-être seulement ce qu'il fait de sa position : la rendre inutile, ou s'y rendre nécessaire.",
+   "questions_emporter": [
+    "Quelle part de ce qui circule entre eux passe aujourd'hui par moi, et depuis quand ?",
+    "Qu'est-ce que je gagne, sans l'avoir cherché, à être celui qui sait ?",
+    "À quelles conditions le désaccord pourrait-il retourner à ceux qu'il concerne ?"
+   ],
+   "observer": [
+    "Le nombre de désaccords qui passent par vous avant d'avoir été abordés entre les intéressés.",
+    "Ce que chacun vous dit de l'autre, et à quel moment il vous le dit.",
+    "Ce qui change dans les échanges quand les deux sont présents ensemble."
+   ],
+   "milieux_en_jeu": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "je-sais-jignore",
+   "theme": "personnes",
+   "titre": "Que devient ce que l'on ne dit pas ?",
+   "pari": "Un silence d'information n'est jamais vide : il se remplit.",
+   "contexte": "Après un changement de direction ou une fermeture voisine, le moindre silence pèse davantage. Que sait-on de l'histoire que l'équipe porte déjà ?",
+   "textes": [
+    "Karl Weick | Sensemaking in Organizations (1995)",
+    "Paul Watzlawick | Une logique de la communication (1967)"
+   ],
+   "citation_carnet": "Ce qui s'érode, ce n'est pas la structure, mais la qualité du lien.",
+   "articles": [
+    {
+     "titre": "L'espace entre nous n'est pas vide",
+     "lien": "https://carnetdesinterstices.com/2026/04/25/lespace-entre-nous-nest-pas-vide/"
+    },
+    {
+     "titre": "L’énigme des permissions",
+     "lien": "https://carnetdesinterstices.com/2026/05/23/lenigme-des-permissions/"
+    }
+   ],
+   "cadre": "Certaines informations sont confidentielles ou réservées. Vérifiez d'abord ce qui peut être dit, à qui et à quel moment.",
+   "trop_serre": "Seule la communication officielle est admise. Les questions sont perçues comme une défiance.",
+   "vivant": "Ce qui est certain, incertain ou confidentiel est distingué. Une date de prochain point est fixée.",
+   "trop_ouvert": "Aucun canal n'est identifié. L'information dépend de la personne à qui l'on s'adresse.",
+   "a_analyser_avec": "Votre hiérarchie, avant toute communication.",
+   "question_a_partager": "Qu'est-ce que mon silence est en train de raconter ?",
+   "mots_recherche": [
+    "Des tensions",
+    "Un changement"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "Les rumeurs circulent",
+   "ici": "Entre ce que vous savez et ce que vous pouvez dire, il y a un temps. Il commence avec les premières questions de l'équipe et se termine avec la première réponse. Pendant ce temps, l'équipe cherche seule à comprendre.",
+   "fermer": [
+    [
+     "En se taisant trop longtemps",
+     "L'équipe fabrique ses propres versions avec ce qu'elle a sous la main. Le silence est lu comme une réponse."
+    ],
+    [
+     "En parlant trop tôt ou à la mauvaise personne",
+     "Une information incomplète ou confidentielle circule avant d'avoir pu être posée. On ne peut plus la reprendre."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Paul Watzlawick",
+     "psychologue, école de Palo Alto",
+     "On ne peut pas ne pas communiquer. Se taire est aussi un message."
+    ],
+    [
+     "Karl Weick",
+     "psychologue des organisations",
+     "Quand un événement surprend, un groupe cherche du sens et se contente souvent de la première explication plausible."
+    ]
+   ],
+   "difficile": "Dire tout n'est pas toujours possible : certaines informations sont confidentielles, d'autres ne sont pas encore décidées. Comment tenir cet espace sans mentir et sans livrer ce qui ne peut pas l'être ?",
+   "questions_emporter": [
+    "Entre les premières questions de l'équipe et ma première réponse, combien de temps s'est écoulé, et qu'a-t-elle compris pendant ce temps ?",
+    "Qu'est-ce que je peux dire aujourd'hui, même si je ne peux pas tout dire ?",
+    "Qui, dans l'équipe, transmet ce que je ne dis pas ?"
+   ],
+   "observer": [
+    "Le délai entre les premières questions de l'équipe et la première information donnée.",
+    "Les versions qui circulent : à partir de quels éléments se sont-elles construites ?",
+    "Ce que l'équipe sait déjà, et que vous ne lui avez pas dit."
+   ],
+   "milieux_en_jeu": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "peur",
+   "theme": "personnes",
+   "titre": "Que dit une accusation au-delà de ce qu'elle reproche ?",
+   "pari": "Derrière un reproche, il y a un fait à examiner et une inquiétude à entendre.",
+   "contexte": "Une arrivée récente, un éloignement, une attente de plusieurs mois avant une place : le reproche a souvent commencé bien avant le premier jour.",
+   "textes": [
+    "Axel Honneth | La lutte pour la reconnaissance (1992)",
+    "Boltanski et Thévenot | De la justification (1991)"
+   ],
+   "citation_carnet": "L'autre devient véritablement présent lorsqu'il cesse de confirmer nos attentes.",
+   "articles": [
+    {
+     "titre": "Faut-il toujours comprendre l'autre pour entrer en relation ?",
+     "lien": "https://carnetdesinterstices.com/2026/07/04/faut-il-toujours-comprendre-lautre-pour-entrer-en-relation/"
+    },
+    {
+     "titre": "Quand le soin se retourne : l’institution au détriment de l’humain",
+     "lien": "https://carnetdesinterstices.com/2025/09/11/quand-le-soin-se-retourne-linstitution-au-detriment-de-lhumain/"
+    }
+   ],
+   "cadre": "Toute réclamation s'enregistre, s'instruit et reçoit une réponse. Une suspicion de maltraitance se signale immédiatement.",
+   "trop_serre": "La réponse est uniquement réglementaire. Les proches sont informés, jamais associés.",
+   "vivant": "L'instruction suit son cours. En parallèle, la place des proches est discutée, dans le respect du choix de la personne.",
+   "trop_ouvert": "La relation remplace l'instruction. On apaise, sans vérifier ni tracer.",
+   "a_analyser_avec": "Le référent qualité, l'équipe concernée et votre hiérarchie.",
+   "question_a_partager": "Quelle place ont-ils perdue, et qui l'a reconnue ?",
+   "mots_recherche": [
+    "famille",
+    "Les proches"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "Des proches nous accusent",
+   "ici": "Entre le fait reproché et ce qu'il représente pour les proches, il y a un écart. Le fait peut être vrai ou faux. Ce qu'il représente, c'est la confiance confiée à une équipe pour une personne qu'ils ne peuvent pas accompagner eux-mêmes. L'interstice est le lieu où les deux peuvent se dire.",
+   "fermer": [
+    [
+     "En ne répondant qu'à l'inquiétude",
+     "On apaise sans vérifier. Le fait reproché n'est ni instruit ni tracé, et rien ne permet de savoir s'il était réel."
+    ],
+    [
+     "En ne répondant qu'au fait",
+     "La réponse est exacte et réglementaire, mais elle ne rencontre pas ce que les proches essaient de dire. Ils sont informés, pas entendus."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Axel Honneth",
+     "philosophe",
+     "Beaucoup de conflits sont des demandes de reconnaissance avant d'être des désaccords sur des faits."
+    ],
+    [
+     "Boltanski et Thévenot",
+     "sociologues",
+     "On ne justifie pas ce qui est juste de la même façon selon le monde où l'on se place. Les proches parlent le langage de l'attachement, une organisation celui des règles."
+    ]
+   ],
+   "difficile": "Instruire et écouter ne se font ni dans le même registre ni au même rythme. Comment mener les deux sans que l'un serve d'alibi à l'autre ?",
+   "questions_emporter": [
+    "Qu'est-ce que cette accusation protège, chez ceux qui la portent ?",
+    "Quel fait précis est reproché, et qui peut le vérifier ?",
+    "À quel moment les proches ont-ils cessé de se sentir entendus ?"
+   ],
+   "observer": [
+    "L'écart entre l'objet de la réclamation et les sujets réellement abordés dans l'échange.",
+    "Ce qui se répète d'un échange à l'autre, sous des formes différentes.",
+    "Ce que les proches reprennent de vos réponses, et ce qu'ils laissent de côté."
+   ],
+   "milieux_en_jeu": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "rester",
+   "theme": "personnes",
+   "titre": "Que fait-on du temps qui précède l'action ?",
+   "pari": "Entre ne rien faire et faire trop vite, il y a une présence.",
+   "contexte": "Un bureau vitré, un couloir passant, un poste sans remplaçant : le lieu décide en partie de ce qui pourra se dire.",
+   "textes": [
+    "Donald Winnicott | La capacité d'être seul (1958)",
+    "Emmanuel Levinas | Totalité et infini (1961)"
+   ],
+   "citation_carnet": "Accompagner suppose de rester traversé par ce qui se vit, sans s'y dissoudre.",
+   "articles": [
+    {
+     "titre": "Trauma vicariant : quand l'émotion des autres nous traverse",
+     "lien": "https://carnetdesinterstices.com/2025/10/14/trauma-vicariant-quand-lemotion-des-autres-nous-traverse/"
+    },
+    {
+     "titre": "La sensibilité : ce que les organisations préfèrent ne pas sentir",
+     "lien": "https://carnetdesinterstices.com/2026/02/14/la-sensibilite-ce-que-les-organisations-preferent-ne-pas-sentir/"
+    }
+   ],
+   "cadre": "Un risque pour la personne ou pour autrui impose d'alerter sans attendre les secours (15 ou 112) ou les services compétents. Un manager n'est pas un thérapeute.",
+   "trop_serre": "L'entretien se limite aux conséquences sur le planning et l'activité.",
+   "vivant": "L'écoute a une place, les relais sont connus et proposés, un suivi est convenu.",
+   "trop_ouvert": "Le manager porte seul la situation, sans relais ni limite.",
+   "a_analyser_avec": "La médecine du travail et les ressources humaines, dans le respect de la confidentialité.",
+   "question_a_partager": "Est-ce que j'aide cette personne, ou est-ce que je mets fin à mon propre malaise ?",
+   "mots_recherche": [
+    "Une équipe fatiguée"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "Quelqu'un s'effondre dans mon bureau",
+   "ici": "Dans les premières minutes, entre l'instant où la détresse apparaît et celui où vous décidez de ce qu'il faut faire, il y a un temps très court. On y est présent, sans encore agir.",
+   "fermer": [
+    [
+     "En agissant trop vite",
+     "On cherche une solution pour se rassurer soi-même. La personne est traitée comme un problème à résoudre avant d'avoir été entendue."
+    ],
+    [
+     "En se retirant derrière la fonction",
+     "On rappelle le rôle, la procédure, le rendez-vous à prendre. La personne reste seule avec ce qui s'est ouvert."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Donald Winnicott",
+     "pédiatre et psychanalyste",
+     "On peut être seul en présence de quelqu'un, quand l'autre est là sans rien demander. C'est une présence qui permet de se rassembler."
+    ],
+    [
+     "Emmanuel Levinas",
+     "philosophe",
+     "La détresse d'autrui nous oblige avant que nous ayons décidé quoi que ce soit. On ne peut pas rester simple spectateur."
+    ]
+   ],
+   "difficile": "Une présence sans action peut-elle suffire ? Quand cesse-t-elle d'être un soutien pour devenir une absence ? Seul le risque pour la personne ou pour autrui tranche : alors on alerte, sans attendre.",
+   "questions_emporter": [
+    "Qu'est-ce que je fais de mes mains, de mon regard, de ma voix, dans les premières secondes ?",
+    "Qu'est-ce qui me pousse à agir vite : l'utilité pour l'autre, ou mon propre malaise ?",
+    "À quel signe saurai-je que le temps de l'écoute est terminé ?"
+   ],
+   "observer": [
+    "Le temps d'écoute laissé avant la première proposition.",
+    "Ce que la personne dit ou fait quand rien ne lui est proposé.",
+    "Les signes d'un risque, pour elle ou pour d'autres : ils décident de la suite."
+   ],
+   "milieux_en_jeu": [
+    2,
+    0
+   ]
+  },
+  {
+   "id": "nouveau",
+   "theme": "personnes",
+   "titre": "Que voit celui qui arrive, et que voit-on de lui ?",
+   "pari": "Le nouvel arrivant voit ce que l'habitude a rendu invisible aux autres.",
+   "contexte": "Dans une équipe stable depuis dix ans, l'arrivée est un événement. Là où l'on arrive chaque mois, elle ne se remarque plus. Accueille-t-on encore ce que l'on attend de voir repartir ?",
+   "textes": [
+    "Jacques Derrida | De l'hospitalité (1997)",
+    "Georg Simmel | Digressions sur l'étranger (1908)"
+   ],
+   "citation_carnet": "Une personne ne reste pas nécessairement parce qu'on a réussi à la retenir.",
+   "articles": [
+    {
+     "titre": "Quand un lieu donne envie de rester",
+     "lien": "https://carnetdesinterstices.com/2026/10/17/quand-un-lieu-donne-envie-de-rester/"
+    },
+    {
+     "titre": "Habiter quelque part : quand un fragment du monde devient le nôtre",
+     "lien": "https://carnetdesinterstices.com/2026/11/07/habiter-quelque-part-quand-un-fragment-du-monde-devient-le-notre/"
+    }
+   ],
+   "cadre": "Qualifications, habilitations, formations obligatoires et consignes de sécurité se vérifient avant toute prise de poste autonome.",
+   "trop_serre": "L'intégration vérifie la conformité. Aucun temps n'est prévu pour les observations du nouvel arrivant.",
+   "vivant": "Les acquis sont vérifiés, et ses observations sont recueillies à une date prévue.",
+   "trop_ouvert": "L'arrivant occupe le poste avant d'avoir reçu les repères nécessaires.",
+   "a_analyser_avec": "Le référent d'intégration et l'équipe.",
+   "question_a_partager": "Qu'est-ce que nous sommes prêts à changer pour lui ?",
+   "mots_recherche": [
+    "Des absences"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "Un nouveau ne trouve pas sa place",
+   "ici": "Dans les premières semaines, entre ce que l'on enseigne à l'arrivant et ce qui se pratique réellement, il y a un espace. Une partie de ce qui s'y passe n'a jamais été dite, parce que l'équipe n'y pense plus.",
+   "fermer": [
+    [
+     "En se refermant trop vite",
+     "L'équipe attend de lui qu'il s'adapte. Ses étonnements sont perçus comme des critiques, et il cesse de les dire."
+    ],
+    [
+     "En le laissant sans repères",
+     "Il occupe son poste avant d'avoir reçu ce qu'il lui faut pour s'y tenir. Il improvise ce que les autres ont appris par habitude."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Jacques Derrida",
+     "philosophe",
+     "Tout accueil pose des conditions, même quand il se dit sans condition. On accueille toujours à certaines conditions, souvent sans les dire."
+    ],
+    [
+     "Georg Simmel",
+     "sociologue",
+     "L'étranger est celui qui arrive aujourd'hui et reste demain. Il est à la fois proche et à distance, et c'est cette distance qui lui donne un regard."
+    ]
+   ],
+   "difficile": "L'accueil est-il fait pour que l'arrivant s'intègre, ou pour que l'équipe se regarde à travers lui ? Les deux ne se vivent pas de la même manière, et il est difficile de tenir les deux à la fois.",
+   "questions_emporter": [
+    "Qu'est-ce que nous faisons sans plus y penser, qu'il ne comprend pas ?",
+    "À quelles conditions, non dites, accueillons-nous quelqu'un ?",
+    "Qu'a-t-il remarqué cette semaine que personne d'autre n'avait remarqué ?"
+   ],
+   "observer": [
+    "Le nombre de pratiques discutées à la suite des remarques d'un nouvel arrivant.",
+    "Ce que l'arrivant n'ose pas demander, et pourquoi.",
+    "Ce que l'équipe répond à « pourquoi faites-vous cela comme ça ? »."
+   ],
+   "milieux_en_jeu": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "cinq-minutes",
+   "theme": "temps",
+   "titre": "Se réunir suffit-il à se rencontrer ?",
+   "pari": "On peut ménager l'espace de la rencontre, on ne peut pas la garantir.",
+   "contexte": "Les horaires, la distance entre les bâtiments ou les transports fixent un rythme que personne n'a vraiment choisi. Le manque de temps est-il partout le même ?",
+   "textes": [
+    "Hartmut Rosa | Résonance (2016)",
+    "Émile Durkheim | Les formes élémentaires de la vie religieuse (1912)"
+   ],
+   "citation_carnet": "Nourrir ce collectif invisible demande une vigilance permanente et subtile.",
+   "articles": [
+    {
+     "titre": "Le souffle discret du collectif",
+     "lien": "https://carnetdesinterstices.com/2025/09/20/le-souffle-discret-du-collectif/"
+    },
+    {
+     "titre": "L’épuisement comme symptôme d’un monde sans repos",
+     "lien": "https://carnetdesinterstices.com/2026/02/28/lepuisement-comme-symptome-dun-monde-sans-repos/"
+    }
+   ],
+   "cadre": "Les transmissions et les réunions obligatoires ne se raccourcissent pas. Il s'agit ici des temps qui s'y ajoutent.",
+   "trop_serre": "Chaque minute commune est affectée à un ordre du jour descendant.",
+   "vivant": "Les temps obligatoires sont assurés, et un temps d'analyse du travail est inscrit au planning.",
+   "trop_ouvert": "Les échanges se font au hasard des présences. Des informations importantes se perdent.",
+   "a_analyser_avec": "L'équipe et l'encadrement de proximité.",
+   "question_a_partager": "Qu'avons-nous cessé de partager sans nous en rendre compte ?",
+   "mots_recherche": [
+    "Le manque de temps"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "Nous n'avons jamais le temps de nous réunir",
+   "ici": "Dans les temps qui n'appartiennent à aucun ordre du jour (le début d'une réunion, un couloir, une relève de poste), se dit ce qui n'avait pas de place ailleurs. Ces moments ne sont pas inscrits dans le planning, mais l'équipe en dépend.",
+   "fermer": [
+    [
+     "En affectant chaque minute",
+     "Chaque temps commun reçoit un ordre du jour. Il ne reste plus de place pour ce qui n'était pas prévu."
+    ],
+    [
+     "En laissant faire le hasard",
+     "Les échanges dépendent des présences. Des informations importantes se perdent, et certains ne croisent jamais les autres."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Émile Durkheim",
+     "sociologue",
+     "Un groupe a besoin de se rassembler régulièrement pour se sentir un groupe."
+    ],
+    [
+     "Hartmut Rosa",
+     "sociologue",
+     "La résonance ne se programme pas. On peut être réunis dans la même salle sans s'être rencontrés."
+    ]
+   ],
+   "difficile": "Qu'est-ce qui distingue un temps libre d'un temps perdu ? Et comment protéger quelque chose dont la valeur ne se voit que lorsqu'il disparaît ?",
+   "questions_emporter": [
+    "Quand notre équipe s'est-elle rencontrée vraiment, la dernière fois ?",
+    "Qu'est-ce qui s'est dit dans les temps sans objet, qui ne se serait pas dit autrement ?",
+    "Que perdrions-nous si ces minutes disparaissaient ?"
+   ],
+   "observer": [
+    "La part des temps d'équipe maintenus sur trois mois.",
+    "Ce qui se dit dans les minutes avant et après les réunions.",
+    "Qui est présent à ces moments, et qui n'y est jamais."
+   ],
+   "milieux_en_jeu": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "laisser-dire-non",
+   "theme": "temps",
+   "titre": "Que doit-on à une équipe, et que peut-elle donner ?",
+   "pari": "Entre ce qui est dû et ce qui est donné, un don non nommé finit par s'user.",
+   "contexte": "Dans un territoire où l'on recrute difficilement, le refus d'un seul se voit davantage. La liberté de dire non dépend aussi du bassin d'emploi.",
+   "textes": [
+    "Marcel Mauss | Essai sur le don (1925)",
+    "Norbert Alter | Donner et prendre (2009)"
+   ],
+   "citation_carnet": "Dire oui ne garantit plus l'acte.",
+   "articles": [
+    {
+     "titre": "Quand l'engagement devient incertain : que reste-t-il du collectif ?",
+     "lien": "https://carnetdesinterstices.com/2026/03/28/quand-lengagement-devient-incertain-que-reste-t-il-du-collectif/"
+    },
+    {
+     "titre": "Dans le miroir du collectif : standardisation, rejet et quête de performance",
+     "lien": "https://carnetdesinterstices.com/2025/12/09/dans-le-miroir-du-collectif-standardisation-rejet-et-quete-de-performance/"
+    }
+   ],
+   "cadre": "L'effectif de sécurité, les temps de repos et les règles de remplacement s'appliquent sans exception.",
+   "trop_serre": "Le remplacement repose sur la pression. Le refus a un coût, même implicite.",
+   "vivant": "Les règles de sollicitation sont connues, équitables et suivies dans le temps.",
+   "trop_ouvert": "Aucune règle : chacun s'arrange, et la continuité dépend de quelques personnes.",
+   "a_analyser_avec": "Les ressources humaines et votre hiérarchie.",
+   "question_a_partager": "Quel problème leur oui m'évite-t-il de voir ?",
+   "mots_recherche": [
+    "Des absences"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "Encore une absence, qui rappeler ?",
+   "ici": "Dans l'appel lui-même, au moment où vous demandez à quelqu'un de revenir ou de remplacer, ce qui relève du contrat et ce qui est donné en plus se confondent. L'interstice est cette frontière rarement dite.",
+   "fermer": [
+    [
+     "En ne nommant pas le don",
+     "On habitue l'équipe à donner sans que cela soit reconnu. Le don devient une attente, et le refus une faute."
+    ],
+    [
+     "En n'attendant plus rien",
+     "Chacun s'arrange et personne ne s'engage. La continuité repose sur quelques personnes."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Marcel Mauss",
+     "anthropologue",
+     "Tout don appelle un retour : donner, recevoir, rendre. Un don non reconnu crée une dette."
+    ],
+    [
+     "Norbert Alter",
+     "sociologue",
+     "Le travail repose sur des dons que l'on ne voit pas : du temps, de l'attention. Cela n'apparaît dans aucune fiche de poste."
+    ]
+   ],
+   "difficile": "Reconnaître un don, est-ce déjà l'attendre ? Où se situe la limite entre la gratitude qui encourage et l'attente qui contraint ?",
+   "questions_emporter": [
+    "Qu'est-ce que j'attends de l'équipe sans l'avoir jamais demandé ?",
+    "Qui donne toujours, et qu'est-ce que cela lui coûte ?",
+    "Qu'est-ce qu'un refus pourrait m'apprendre ?"
+   ],
+   "observer": [
+    "La répartition des remplacements au sein de l'équipe.",
+    "Ce que chacun dit de sa disponibilité, et ce qu'il n'ose pas dire.",
+    "La manière dont un refus est reçu, y compris par vous."
+   ],
+   "milieux_en_jeu": [
+    5,
+    1
+   ]
+  },
+  {
+   "id": "rouvrir",
+   "theme": "temps",
+   "titre": "Que répète-t-on lorsqu'on résout le même problème ?",
+   "pari": "Entre deux solutions, il y a un moment pour se demander ce que l'on répète.",
+   "contexte": "Certains problèmes naissent ailleurs : un financement, un partenaire, une règle nationale. L'équipe tente alors de résoudre ce qu'elle ne peut que recevoir.",
+   "textes": [
+    "Chris Argyris | Organizational Learning, avec D. Schön (1978)",
+    "Paul Watzlawick | Changements (1974)"
+   ],
+   "citation_carnet": "Tout ne relève pas du problème.",
+   "articles": [
+    {
+     "titre": "Et si le problème… c'était les solutions ?",
+     "lien": "https://carnetdesinterstices.com/2026/04/04/et-si-le-probleme-cetait-les-solutions/"
+    },
+    {
+     "titre": "Quand les solutions fabriquent leurs propres problèmes",
+     "lien": "https://carnetdesinterstices.com/2026/10/31/quand-les-solutions-fabriquent-leurs-propres-problemes/"
+    }
+   ],
+   "cadre": "Un risque identifié appelle une mesure immédiate et une déclaration. L'analyse vient ensuite, jamais à la place.",
+   "trop_serre": "Chaque incident produit une règle de plus. Les précédentes ne sont jamais réexaminées.",
+   "vivant": "La mesure de protection est prise, puis la cause est analysée et la règle réinterrogée.",
+   "trop_ouvert": "L'incident est devenu habituel. Il n'est plus déclaré.",
+   "a_analyser_avec": "Le référent qualité et l'équipe.",
+   "question_a_partager": "Si ce problème disparaissait, que serions-nous obligés de regarder ?",
+   "mots_recherche": [
+    "Le manque de temps"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "Les mêmes problèmes reviennent",
+   "ici": "Entre la fin d'une solution et le retour du problème, il y a un court moment, celui où l'on s'apprête à choisir la même réponse. Il est rarement remarqué parce qu'il est rempli par l'urgence.",
+   "fermer": [
+    [
+     "En ajoutant une règle de plus",
+     "Chaque incident produit une mesure nouvelle. Les précédentes ne sont jamais réexaminées et l'ensemble devient difficile à appliquer."
+    ],
+    [
+     "En s'habituant",
+     "Le problème devient ordinaire. Il n'est plus déclaré, puis plus vu."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Paul Watzlawick",
+     "psychologue",
+     "Une solution répétée peut entretenir le problème qu'elle veut résoudre. On fait plus de la même chose, et le problème dure."
+    ],
+    [
+     "Chris Argyris",
+     "chercheur en management",
+     "On corrige ses actes sans toucher à la règle qui les fait produire. Apprendre vraiment, c'est aussi interroger cette règle."
+    ]
+   ],
+   "difficile": "Comment prendre du recul sans différer la mesure qui s'impose ? Un risque identifié appelle une réponse immédiate et une déclaration : l'analyse vient ensuite, jamais à la place.",
+   "questions_emporter": [
+    "Quelle est la solution que nous appliquons sans plus nous demander à quoi elle répond ?",
+    "Qu'est-ce que ce problème protège, qui serait perdu s'il disparaissait ?",
+    "Quelles décisions précédentes ont-elles été réellement appliquées ?"
+   ],
+   "observer": [
+    "La part des décisions précédentes dont l'application a été vérifiée.",
+    "Le moment où le problème réapparaît : qu'est-ce qui a changé juste avant ?",
+    "Les mots que l'équipe emploie pour parler de lui."
+   ],
+   "milieux_en_jeu": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "sortir",
+   "theme": "temps",
+   "titre": "Que signifie la présence de celui qui dirige ?",
+   "pari": "Regarder et surveiller se ressemblent de loin, mais l'équipe fait la différence.",
+   "contexte": "Une part de ce qui retient au bureau vient du dehors : ce qu'il faut documenter, transmettre, justifier. À qui ces traces s'adressent-elles ?",
+   "textes": [
+    "Michel Foucault | Surveiller et punir (1975)",
+    "Simone Weil | Attente de Dieu (1950)"
+   ],
+   "citation_carnet": "",
+   "articles": [
+    {
+     "titre": "Le syndrome du hamster : courir sans avancer",
+     "lien": "https://carnetdesinterstices.com/2026/02/21/le-syndrome-du-hamster-courir-sans-avancer/"
+    },
+    {
+     "titre": "La confiance n’épargne pas le contrôle",
+     "lien": "https://carnetdesinterstices.com/2025/10/30/la-confiance-nepargne-pas-le-controle/"
+    }
+   ],
+   "cadre": "Un manquement constaté lors d'un passage se traite selon la procédure, même si vous n'étiez pas venu contrôler.",
+   "trop_serre": "La présence du responsable est toujours associée à un contrôle.",
+   "vivant": "Les temps de contrôle et les temps d'échange sont distincts, et l'équipe sait lesquels sont lesquels.",
+   "trop_ouvert": "Le responsable est absent du terrain. Les écarts lui parviennent tardivement.",
+   "a_analyser_avec": "L'encadrement de proximité, informé de vos passages.",
+   "question_a_partager": "Qu'est-ce que l'équipe croit que je viens chercher ?",
+   "mots_recherche": [
+    "Le manque de temps"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "L'administratif me dévore",
+   "ici": "Dans votre passage dans le service, entre un bureau qui vous retient et une équipe qui vous voit arriver, votre présence signifie quelque chose avant même que vous parliez. L'interstice est ce que l'équipe comprend de votre intention.",
+   "fermer": [
+    [
+     "En étant perçu comme un contrôle",
+     "Les gestes changent à votre approche. L'équipe montre ce qu'elle croit que vous voulez voir."
+    ],
+    [
+     "En restant à distance",
+     "Les écarts remontent tard et par d'autres. Ce que vous décidez s'appuie sur ce qu'on vous rapporte."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Michel Foucault",
+     "philosophe",
+     "Se savoir observé modifie la conduite, même sans sanction."
+    ],
+    [
+     "Simone Weil",
+     "philosophe",
+     "L'attention est une disponibilité : se tenir prêt, sans rien chercher à prouver."
+    ]
+   ],
+   "difficile": "Peut-on regarder sans que cela pèse ? Quand on a le pouvoir d'évaluer, l'intention de ne pas évaluer ne suffit pas à convaincre. Mais un manquement constaté se traite quand même.",
+   "questions_emporter": [
+    "Qu'est-ce que mon équipe comprend de ma présence, avant que je parle ?",
+    "Quand suis-je venu pour voir, et quand pour montrer que je voyais ?",
+    "Qu'est-ce que je ne vois jamais, depuis mon bureau ?"
+   ],
+   "observer": [
+    "La part de votre semaine passée hors réunion, auprès des équipes.",
+    "Ce qui change dans les gestes et les conversations quand vous entrez.",
+    "Ce que l'équipe vous montre spontanément, et ce qu'elle ne vous montre pas."
+   ],
+   "milieux_en_jeu": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "presenter",
+   "theme": "temps",
+   "titre": "Que transmet-on quand on transmet une personne ?",
+   "pari": "Une personne ne se réduit ni à ses actes ni à son dossier.",
+   "contexte": "Un lieu où tout le monde se connaît transmet sans écrire. Un lieu où l'on passe a besoin de traces. Lequel des deux est le nôtre ?",
+   "textes": [
+    "Paul Ricœur | Soi-même comme un autre (1990)",
+    "Michael Polanyi | The Tacit Dimension (1966)"
+   ],
+   "citation_carnet": "L'attachement ne se décrète pas.",
+   "articles": [
+    {
+     "titre": "Lire l’humain comme on lirait un texte ?",
+     "lien": "https://carnetdesinterstices.com/2025/10/21/lire-lhumain-comme-on-lirait-un-texte/"
+    },
+    {
+     "titre": "L’art perdu du geste juste",
+     "lien": "https://carnetdesinterstices.com/2025/11/27/lart-perdu-du-geste-juste/"
+    }
+   ],
+   "cadre": "Les informations indispensables à la sécurité sont écrites, tracées et transmises en premier, dans le respect de la confidentialité.",
+   "trop_serre": "La transmission liste les actes. Rien n'indique qui est la personne.",
+   "vivant": "La sécurité est écrite, et les habitudes de la personne sont transmises avec son accord.",
+   "trop_ouvert": "La transmission est orale et variable. L'essentiel peut manquer.",
+   "a_analyser_avec": "L'équipe, le référent qualité et la personne concernée.",
+   "question_a_partager": "Que faut-il savoir de cette personne qui n'est écrit nulle part ?",
+   "mots_recherche": [
+    "Des absences"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "Les remplaçants défilent",
+   "ici": "Entre le dossier et la personne, au moment de la transmission à un remplaçant, il y a un espace. L'écrit protège, la parole relie, et ce qui compte le plus ne se laisse ni écrire ni dire entièrement.",
+   "fermer": [
+    [
+     "En ne transmettant que des actes",
+     "La transmission liste ce qui doit être fait. Rien n'indique qui est la personne, ce qui l'apaise, ce qui lui est important."
+    ],
+    [
+     "En ne transmettant qu'à l'oral",
+     "L'essentiel dépend de la mémoire de chacun et varie d'un remplaçant à l'autre. Ce qui touche à la sécurité peut manquer."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Michael Polanyi",
+     "philosophe des sciences",
+     "Nous savons plus que nous ne pouvons dire. Une part de ce que savent les professionnels ne passe pas par les mots."
+    ],
+    [
+     "Paul Ricœur",
+     "philosophe",
+     "On se comprend à travers une histoire. Connaître quelqu'un, c'est connaître un peu de cette histoire."
+    ]
+   ],
+   "difficile": "Comment faire passer ce qui ne s'écrit pas sans exposer ce qui relève de l'intimité ? Quelle part de la personne peut être transmise, et qui en décide ?",
+   "questions_emporter": [
+    "Qu'est-ce qu'un remplaçant devrait savoir de cette personne dans ses premières heures ?",
+    "Qu'est-ce qui, dans notre manière de travailler, n'a jamais été écrit ?",
+    "Quelle place la personne a-t-elle dans ce qui est dit d'elle ?"
+   ],
+   "observer": [
+    "La place donnée aux habitudes et aux préférences de la personne dans les transmissions.",
+    "Ce que le remplaçant demande lui-même, qui n'était pas dans ce qu'on lui a transmis.",
+    "Les informations de sécurité : sont-elles écrites, tracées et transmises en premier ?"
+   ],
+   "milieux_en_jeu": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "urgence",
+   "theme": "temps",
+   "titre": "Qu'est-ce qui fait qu'une chose est urgente ?",
+   "pari": "Entre l'appel et la réponse, il y a un instant de jugement.",
+   "contexte": "Là où une vie peut basculer en une minute, l'urgence n'est pas une façon de parler. Comment garder ce mot pour ce qui le mérite ?",
+   "textes": [
+    "Aristote | Éthique à Nicomaque",
+    "Nicole Aubert | Le culte de l'urgence (2003)"
+   ],
+   "citation_carnet": "Il existe un moment subtil où agir ne signifie plus rien.",
+   "articles": [
+    {
+     "titre": "L'illusion de l'action",
+     "lien": "https://carnetdesinterstices.com/2026/04/11/lillusion-de-laction/"
+    },
+    {
+     "titre": "Le syndrome du hamster : courir sans avancer",
+     "lien": "https://carnetdesinterstices.com/2026/02/21/le-syndrome-du-hamster-courir-sans-avancer/"
+    }
+   ],
+   "cadre": "Un danger déclenche la procédure d'urgence. Rien ne se discute avant.",
+   "trop_serre": "Toute demande est traitée comme prioritaire. Les vraies urgences ne se distinguent plus.",
+   "vivant": "Des critères d'urgence sont définis et partagés. Le reste est planifié.",
+   "trop_ouvert": "Aucun critère n'existe. Une urgence réelle peut attendre.",
+   "a_analyser_avec": "L'équipe et votre hiérarchie, pour des critères communs.",
+   "question_a_partager": "De qui est-ce l'urgence ?",
+   "mots_recherche": [
+    "Une équipe fatiguée",
+    "Le manque de temps"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "Je passe mes journées à éteindre des feux",
+   "ici": "Entre l'appel et la réponse, parfois quelques secondes. C'est là que se décide si la situation est urgente, importante ou seulement pressée. Devant un vrai danger, cet instant n'existe pas : on applique la procédure.",
+   "fermer": [
+    [
+     "En faisant de tout une urgence",
+     "Tout est traité comme prioritaire. La vraie urgence ne se distingue plus des autres."
+    ],
+    [
+     "En n'ayant aucun critère",
+     "Chaque demande reçoit la réponse de celui qui l'entend. Une urgence réelle peut attendre."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Nicole Aubert",
+     "sociologue",
+     "L'urgence est devenue une norme sociale. Elle est parfois une manière de se sentir utile."
+    ],
+    [
+     "Aristote",
+     "philosophe",
+     "La prudence est l'art de juger dans la situation particulière, ce qui demande un temps de discernement."
+    ]
+   ],
+   "difficile": "Prendre le temps de juger, est-ce en perdre ? Celui qui répond toujours tout de suite est apprécié, et celui qui discerne est parfois vu comme lent. Comment tenir cette tension quand une urgence réelle peut survenir ?",
+   "questions_emporter": [
+    "Pour chaque demande de cette semaine, quelle échéance réelle y était attachée ?",
+    "Que ferais-je de mon temps si je n'éteignais pas ces feux ?",
+    "Qui, dans l'équipe, sait distinguer une urgence d'une demande pressée ?"
+   ],
+   "observer": [
+    "La part des demandes dites urgentes qui étaient assorties d'une échéance réelle.",
+    "Qui déclare l'urgence, et à quel moment de la journée.",
+    "Ce qui se passe quand une demande attend une heure."
+   ],
+   "milieux_en_jeu": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "ce-qui-empeche",
+   "theme": "regle",
+   "titre": "Qu'est-ce qu'un écart à la consigne nous apprend ?",
+   "pari": "Entre ce qui est écrit et ce qui se fait, le travail réel s'invente.",
+   "contexte": "Une consigne est écrite pour un lieu général, et elle s'applique dans des murs, avec des moyens et des vies particulières. Que devient-elle au contact ?",
+   "textes": [
+    "Christophe Dejours | Travail vivant (2009)",
+    "Jean-Daniel Reynaud | Les règles du jeu (1989)"
+   ],
+   "citation_carnet": "Un processus impeccable sur le papier peut, paradoxalement, tuer ce souffle vital.",
+   "articles": [
+    {
+     "titre": "L'approche processus : ce que révèlent les interstices",
+     "lien": "https://carnetdesinterstices.com/2025/11/20/lapproche-processus-ce-que-revelent-les-interstices/"
+    },
+    {
+     "titre": "Pousser dans les fissures : le vivant entre contrôle et liberté",
+     "lien": "https://carnetdesinterstices.com/2025/11/13/pousser-dans-les-fissures-le-vivant-entre-controle-et-liberte/"
+    }
+   ],
+   "cadre": "Une consigne de sécurité s'applique tant qu'elle n'a pas été révisée par ceux qui en ont la responsabilité. Un écart se déclare.",
+   "trop_serre": "La consigne ne peut pas être questionnée. Les difficultés restent cachées.",
+   "vivant": "La consigne est appliquée, ses difficultés remontent, et sa révision suit un circuit connu.",
+   "trop_ouvert": "Chacun adapte la consigne de son côté. L'écart devient la règle.",
+   "a_analyser_avec": "Le référent qualité, l'équipe et le responsable de la consigne.",
+   "question_a_partager": "Qu'est-ce que cet écart protège, et qui met-il en danger ?",
+   "mots_recherche": [
+    "Un changement"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "Mes consignes ne sont pas appliquées",
+   "ici": "Entre la consigne écrite et la pratique du poste, il y a un espace où chacun compose avec ce qu'il rencontre. Cet espace existe dans toute organisation, parce qu'aucune consigne ne prévoit tout.",
+   "fermer": [
+    [
+     "En traitant l'écart comme une faute",
+     "Il se cache. On cesse de voir où la consigne se heurte à la réalité."
+    ],
+    [
+     "En le laissant s'installer",
+     "Chacun adapte la consigne à sa manière. L'écart devient la règle, sans que personne l'ait décidé."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Christophe Dejours",
+     "psychiatre, spécialiste du travail",
+     "Le travail réel ne correspond jamais tout à fait au travail prescrit. Il faut de l'intelligence pour combler l'écart."
+    ],
+    [
+     "Jean-Daniel Reynaud",
+     "sociologue",
+     "Les équipes fabriquent leurs propres règles, à côté des règles officielles. Les deux se négocient."
+    ]
+   ],
+   "difficile": "Un écart peut protéger ou mettre en danger, et on ne sait pas toujours lequel. Comment le regarder avant de le juger, sans que ce regard soit pris pour une tolérance ? Tant que la consigne n'est pas révisée, elle s'applique, et l'écart se déclare.",
+   "questions_emporter": [
+    "À quoi sert cet écart, pour ceux qui le pratiquent ?",
+    "Qu'est-ce que la consigne suppose du poste, qui n'est pas vrai ?",
+    "Qui a le pouvoir de réviser cette consigne, et le sait-il ?"
+   ],
+   "observer": [
+    "La fréquence de l'écart et les conditions dans lesquelles il apparaît.",
+    "Ce que les professionnels disent faire, et ce qu'ils font.",
+    "Ce qui se passe les jours où la consigne est appliquée à la lettre."
+   ],
+   "milieux_en_jeu": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "ne-pas-faire",
+   "theme": "regle",
+   "titre": "Qui décide de ce qui ne sera pas fait ?",
+   "pari": "Quand les moyens manquent, quelqu'un arbitre : la question est de savoir comment.",
+   "contexte": "Les moyens se décident rarement là où ils se vivent. Entre celui qui répartit et celui qui renonce, il y a toujours un passage à traduire.",
+   "textes": [
+    "Yves Clot | Le travail à cœur (2010)",
+    "Michael Lipsky | Street-Level Bureaucracy (1980)"
+   ],
+   "citation_carnet": "L'esprit sait qu'il agit, mais ignore pour quoi et pour qui.",
+   "articles": [
+    {
+     "titre": "L'illusion de l'action",
+     "lien": "https://carnetdesinterstices.com/2026/04/11/lillusion-de-laction/"
+    },
+    {
+     "titre": "Moins par moins, ça ne fait pas plus",
+     "lien": "https://carnetdesinterstices.com/2025/10/18/moins-par-moins-ca-ne-fait-pas-plus/"
+    }
+   ],
+   "cadre": "Les actes et les surveillances indispensables ne se diffèrent pas. Un effectif insuffisant se signale à la hiérarchie et se trace.",
+   "trop_serre": "Tout est déclaré prioritaire. Les renoncements ont lieu, mais ne sont pas dits.",
+   "vivant": "Ce qui peut être différé est décidé, tracé, limité dans le temps et connu de la hiérarchie.",
+   "trop_ouvert": "Chacun arbitre seul. L'essentiel peut être touché sans que personne ne le sache.",
+   "a_analyser_avec": "Votre hiérarchie, puis l'équipe.",
+   "question_a_partager": "Qui est en train de renoncer à ma place ?",
+   "mots_recherche": [
+    "Une équipe fatiguée"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "Il faut faire plus avec moins",
+   "ici": "Entre ce que le planning demande et ce que l'équipe peut faire dans le temps disponible, il y a un écart. Quelqu'un décide toujours de ce qui ne sera pas fait, qu'il le sache ou non.",
+   "fermer": [
+    [
+     "En ne disant rien des renoncements",
+     "Ils ont lieu sans décision ni trace. Chacun arbitre seul."
+    ],
+    [
+     "En déclarant tout prioritaire",
+     "Aucun arbitrage n'est assumé. Ce qui ne se fait pas est choisi par la fatigue plutôt que par un critère."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Michael Lipsky",
+     "politiste",
+     "Les agents de terrain finissent par fabriquer eux-mêmes la politique, faute de moyens pour tout faire."
+    ],
+    [
+     "Yves Clot",
+     "psychologue du travail",
+     "On souffre moins de travailler beaucoup que de ne plus pouvoir bien faire son travail."
+    ]
+   ],
+   "difficile": "Peut-on arbitrer sans trahir ce que l'on tient pour essentiel ? Ce qui ne peut pas être différé reste dû, et un effectif insuffisant se signale. Le reste suppose un choix qui s'assume et se trace.",
+   "questions_emporter": [
+    "Cette semaine, qu'est-ce qui n'a pas été fait, et qui l'a décidé ?",
+    "Qu'est-ce que l'équipe n'ose plus dire ne pas pouvoir faire ?",
+    "À partir de quand un renoncement devient-il un risque ?"
+   ],
+   "observer": [
+    "Les activités non réalisées qui n'ont fait l'objet d'aucune décision tracée.",
+    "Qui arbitre, à quel moment, et sur quel critère.",
+    "Ce que l'équipe dit de ce qu'elle regrette de ne pas faire."
+   ],
+   "milieux_en_jeu": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "ce-que-protege",
+   "theme": "regle",
+   "titre": "Que protège un refus ?",
+   "pari": "Entre le oui et le non, il y a ce que l'équipe tient à garder.",
+   "contexte": "Une équipe qui a connu plusieurs réformes n'entend pas la suivante comme une nouveauté. Son refus répond peut-être à la précédente.",
+   "textes": [
+    "Albert Hirschman | Exit, Voice, and Loyalty (1970)",
+    "Michel de Certeau | L'invention du quotidien (1980)"
+   ],
+   "citation_carnet": "Refuser le négatif, c'est refuser de penser.",
+   "articles": [
+    {
+     "titre": "La tyrannie du changement heureux",
+     "lien": "https://carnetdesinterstices.com/2025/10/28/la-tyrannie-du-changement-heureux/"
+    },
+    {
+     "titre": "L’habitude : ce grand malentendu que nous appelons connaissance",
+     "lien": "https://carnetdesinterstices.com/2026/02/07/lhabitude-ce-grand-malentendu-que-nous-appelons-connaissance/"
+    }
+   ],
+   "cadre": "Les obligations réglementaires et les consultations prévues par les textes ne sont pas négociables.",
+   "trop_serre": "Le projet est arrêté. La concertation ne peut rien modifier.",
+   "vivant": "Le périmètre négociable est précisé, et les risques signalés par l'équipe reçoivent une réponse.",
+   "trop_ouvert": "Le projet change au gré des avis. Personne ne sait ce qui est en vigueur.",
+   "a_analyser_avec": "L'équipe, les représentants du personnel et votre hiérarchie.",
+   "question_a_partager": "Qu'est-ce qu'ils défendent, et que je n'ai pas vu ?",
+   "mots_recherche": [
+    "Un changement"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "L'équipe résiste au changement",
+   "ici": "Entre le oui de la réunion et ce qui se fait ensuite, entre « nous ne sommes pas d'accord » et « laissons faire », se trouve ce que l'équipe veut protéger. Cet espace est souvent silencieux.",
+   "fermer": [
+    [
+     "En figeant le projet",
+     "La concertation ne peut plus rien modifier. L'équipe s'exprime, mais personne ne sait ce que l'on en fait."
+    ],
+    [
+     "En le changeant à chaque avis",
+     "Le projet bouge au gré des remarques. Personne ne sait plus ce qui est en vigueur."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Albert Hirschman",
+     "économiste",
+     "Face à ce qui se dégrade, on peut partir, protester ou rester loyal. Protester suppose de croire que cela peut servir."
+    ],
+    [
+     "Michel de Certeau",
+     "historien et sociologue",
+     "Ceux qui n'ont pas le pouvoir font autrement : ils détournent, ils composent. C'est une forme de réponse."
+    ]
+   ],
+   "difficile": "Comment distinguer une résistance qui protège quelque chose d'important d'une simple inquiétude ? Et que faire de ce qui n'est pas négociable : les obligations réglementaires et les consultations prévues par les textes ?",
+   "questions_emporter": [
+    "Qu'est-ce que l'équipe perdrait, selon elle, si ce projet se faisait ?",
+    "Quelles objections ont reçu une réponse motivée ?",
+    "Qu'est-ce qui peut encore bouger, et qui le sait ?"
+   ],
+   "observer": [
+    "Le nombre d'objections examinées et ayant reçu une réponse motivée.",
+    "Ce que l'équipe fait ensuite, quand elle a dit oui en réunion.",
+    "Ce que les plus anciens racontent de la dernière fois."
+   ],
+   "milieux_en_jeu": [
+    3,
+    1
+   ]
+  },
+  {
+   "id": "raconter",
+   "theme": "regle",
+   "titre": "Que perd-on quand on ne dit plus que des chiffres ?",
+   "pari": "Le chiffre compare, le récit fait reconnaître : un manager a besoin des deux langues.",
+   "contexte": "L'environnement réclame des chiffres pour comparer. Le récit, lui, tient à un lieu. Que perd-on quand il faut être comparable ?",
+   "textes": [
+    "Walter Benjamin | Le conteur (1936)",
+    "Alain Supiot | La gouvernance par les nombres (2015)"
+   ],
+   "citation_carnet": "Le sens ne se décrète pas.",
+   "articles": [
+    {
+     "titre": "La quête de sens : habiter les interstices",
+     "lien": "https://carnetdesinterstices.com/2025/10/02/la-quete-de-sens-habiter-les-interstices/"
+    },
+    {
+     "titre": "Faut-il un sens au travail ?",
+     "lien": "https://carnetdesinterstices.com/2025/09/05/faut-il-un-sens-au-travail/"
+    }
+   ],
+   "cadre": "Les indicateurs réglementaires se produisent et se transmettent tels quels. Les commenter n'autorise pas à les aménager.",
+   "trop_serre": "Le résultat chiffré est le seul objet de discussion.",
+   "vivant": "L'indicateur est analysé avec l'équipe, à partir du travail réel.",
+   "trop_ouvert": "Les chiffres ne sont ni partagés, ni expliqués. Les alertes passent inaperçues.",
+   "a_analyser_avec": "Le référent qualité et l'équipe.",
+   "question_a_partager": "L'équipe se reconnaîtrait-elle dans ce que je dis de son travail ?",
+   "mots_recherche": [
+    "Une équipe fatiguée"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "L'équipe n'y croit plus",
+   "ici": "Entre l'indicateur et ce que l'équipe vit, il y a un espace. Le chiffre dit un résultat, il ne dit pas ce qu'il a demandé à ceux qui l'ont produit.",
+   "fermer": [
+    [
+     "En ne parlant que du chiffre",
+     "Le résultat est le seul objet de discussion. L'équipe ne reconnaît plus son travail dans ce qu'on lui montre."
+    ],
+    [
+     "En ne partageant pas les chiffres",
+     "Ils ne sont ni expliqués ni discutés. Les alertes passent inaperçues."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Alain Supiot",
+     "juriste",
+     "Nous gouvernons de plus en plus par des nombres, qui remplacent l'idée de règle par celle d'objectif mesuré."
+    ],
+    [
+     "Walter Benjamin",
+     "philosophe",
+     "L'art de raconter ce que l'on a vécu s'est perdu, parce que l'expérience se transmet moins."
+    ]
+   ],
+   "difficile": "Un indicateur réglementaire se produit et se transmet tel quel. Le commenter n'autorise pas à l'aménager. Comment lui donner un sens sans l'infléchir ?",
+   "questions_emporter": [
+    "Quel indicateur mon équipe pourrait-elle relier à une situation vécue ?",
+    "Qu'est-ce qu'un chiffre ne dit pas de ce que nous faisons ?",
+    "Quelle histoire racontons-nous sur notre travail, et qui la raconte ?"
+   ],
+   "observer": [
+    "La part des indicateurs que l'équipe peut relier à son travail quotidien.",
+    "Les histoires que l'équipe se raconte à elle-même.",
+    "Ce que l'équipe retient d'une présentation de résultats."
+   ],
+   "milieux_en_jeu": [
+    6,
+    4
+   ]
+  },
+  {
+   "id": "et-elle",
+   "theme": "regle",
+   "titre": "Qui parle pour la personne, quand elle parle peu ?",
+   "pari": "Entre ce qu'elle dit et ce que chacun en comprend, nos bonnes intentions prennent beaucoup de place.",
+   "contexte": "Le droit, le lieu de vie disponible et l'histoire partagée avec les proches entourent la personne avant même qu'elle parle. Sa volonté se cherche au milieu de tout cela.",
+   "textes": [
+    "Joan Tronto | Un monde vulnérable (1993)",
+    "Gayatri Spivak | Les subalternes peuvent-elles parler ? (1988)"
+   ],
+   "citation_carnet": "Le sens n'habite pas dans le grandiose, mais dans le fragile.",
+   "articles": [
+    {
+     "titre": "La quête de sens : habiter les interstices",
+     "lien": "https://carnetdesinterstices.com/2025/10/02/la-quete-de-sens-habiter-les-interstices/"
+    },
+    {
+     "titre": "À qui donner la flûte ?",
+     "lien": "https://carnetdesinterstices.com/2026/10/03/a-qui-donner-la-flute-quand-la-justice-devient-une-question-de-resonance/"
+    }
+   ],
+   "cadre": "Les droits de la personne, son représentant légal s'il existe et les décisions médicales fixent le cadre de la concertation.",
+   "trop_serre": "La décision est prise entre professionnels et proches. La personne en est informée.",
+   "vivant": "Son avis est recherché avec des moyens adaptés, tracé, et pèse dans la décision.",
+   "trop_ouvert": "Son choix est invoqué sans évaluer ce qu'elle comprend ni ce qu'elle risque.",
+   "a_analyser_avec": "La personne elle-même, l'équipe pluridisciplinaire et, selon les règles, ses proches.",
+   "question_a_partager": "Si elle nous entendait parler d'elle, que corrigerait-elle ?",
+   "mots_recherche": [
+    "famille",
+    "Les proches"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "Proches, équipe et autorités s'opposent",
+   "ici": "Entre ce que la personne exprime et ce que chacun en comprend, il y a un espace. Proches, professionnels et autorités parlent d'elle, et chacun y met sa propre idée de ce qui est bon pour elle.",
+   "fermer": [
+    [
+     "En parlant à sa place",
+     "Au nom de sa protection, on décide pour elle. Elle devient l'objet du désaccord au lieu d'en être l'une des voix."
+    ],
+    [
+     "En invoquant son choix sans l'évaluer",
+     "Sa parole est citée pour clore la discussion, sans qu'on cherche ce qu'elle comprend ni ce qu'elle risque."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Joan Tronto",
+     "politiste",
+     "Prendre soin suppose d'être attentif à la manière dont l'autre reçoit ce que l'on fait pour lui."
+    ],
+    [
+     "Gayatri Spivak",
+     "théoricienne de la littérature",
+     "Parler pour ceux que l'on n'entend pas peut les faire taire davantage."
+    ]
+   ],
+   "difficile": "Comment faire entendre celle dont la parole est difficile à comprendre sans la remplacer ? Les droits de la personne, son représentant légal et les décisions médicales fixent le cadre, mais n'épuisent pas la question.",
+   "questions_emporter": [
+    "À quel moment, dans cette discussion, la personne elle-même est-elle intervenue ?",
+    "Qui parle pour elle, et sur quoi s'appuie-t-il ?",
+    "Qu'est-ce que nous ne comprenons pas de ce qu'elle exprime ?"
+   ],
+   "observer": [
+    "Le moment où le point de vue de la personne est évoqué, et par qui.",
+    "La manière dont chacun décrit ce qui est bon pour elle.",
+    "Ce qui, dans son comportement ou sa parole, n'a pas été entendu."
+   ],
+   "milieux_en_jeu": [
+    6,
+    3
+   ]
+  },
+  {
+   "id": "refus",
+   "theme": "regle",
+   "titre": "Que dit un refus ?",
+   "pari": "Entre protéger et respecter, un refus n'est ni un obstacle ni une fin.",
+   "contexte": "Un refus engage différemment selon le danger, les protections prévues par le droit et ce que la personne peut en comprendre. Le même mot n'ouvre pas partout le même espace.",
+   "textes": [
+    "Georges Canguilhem | Le normal et le pathologique (1943)",
+    "Isaiah Berlin | Deux conceptions de la liberté (1958)"
+   ],
+   "citation_carnet": "… l'autre n'est pas un problème à résoudre.",
+   "articles": [
+    {
+     "titre": "Faut-il toujours comprendre l'autre pour entrer en relation ?",
+     "lien": "https://carnetdesinterstices.com/2026/07/04/faut-il-toujours-comprendre-lautre-pour-entrer-en-relation/"
+    },
+    {
+     "titre": "Le pouvoir est-il du côté de celui qui pose la question ou de celui qui répond ?",
+     "lien": "https://carnetdesinterstices.com/2026/04/14/le-pouvoir-est-il-du-cote-de-celui-qui-pose-la-question-ou-de-celui-qui-repond/"
+    }
+   ],
+   "cadre": "Un refus se trace et se transmet aux professionnels compétents. S'il expose la personne à un danger, l'avis médical et la procédure priment.",
+   "trop_serre": "Le refus est traité comme une difficulté à lever. La personne est sollicitée jusqu'à l'accord.",
+   "vivant": "Le refus est accueilli, son sens est recherché en équipe, et une réévaluation est prévue.",
+   "trop_ouvert": "Le refus est noté, puis oublié. L'accompagnement s'arrête de fait.",
+   "a_analyser_avec": "L'équipe pluridisciplinaire et la personne elle-même.",
+   "question_a_partager": "Que se passe-t-il ici quand quelqu'un dit non ?",
+   "mots_recherche": [
+    "famille",
+    "Les proches"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "Une personne accompagnée refuse ce qu'on lui propose",
+   "ici": "Entre la proposition et la réponse de la personne, il y a un espace. Le refus est un message dont le sens reste à comprendre : peur, malentendu, désaccord, fatigue, ou choix.",
+   "fermer": [
+    [
+     "En insistant jusqu'à l'accord",
+     "Le refus est traité comme une difficulté à lever. La personne est sollicitée jusqu'à céder."
+    ],
+    [
+     "En le notant puis en l'oubliant",
+     "Le refus est consigné, puis plus rien ne change. L'accompagnement s'arrête de fait."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Georges Canguilhem",
+     "philosophe et médecin",
+     "Être en vie, c'est pouvoir poser ses propres normes. Dire non en fait partie."
+    ],
+    [
+     "Isaiah Berlin",
+     "philosophe",
+     "On peut contraindre quelqu'un au nom de sa liberté, en prétendant savoir mieux que lui ce qu'elle exige."
+    ]
+   ],
+   "difficile": "Où commence le devoir de protéger, où s'arrête le droit de refuser ? Si le refus expose la personne à un danger, l'avis médical et la procédure priment. Le reste est affaire de discernement.",
+   "questions_emporter": [
+    "Qu'est-ce que ce refus essaie de nous dire ?",
+    "Qu'est-ce que nous lui avons proposé, et de quelle manière ?",
+    "Qu'est-ce qui changerait si nous le prenions comme une réponse plutôt que comme un obstacle ?"
+   ],
+   "observer": [
+    "La suite donnée au refus : analyse, adaptation, réévaluation ou absence de réponse.",
+    "Les circonstances du refus : moment, lieu, personne qui propose.",
+    "Ce que la personne accepte, dans ce qu'elle ne refuse pas."
+   ],
+   "milieux_en_jeu": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "un-pair",
+   "theme": "soi",
+   "titre": "Quand la solitude de décider devient-elle un isolement ?",
+   "pari": "Décider seul n'oblige pas à réfléchir seul.",
+   "contexte": "Un responsable isolé géographiquement n'est pas seul de la même façon que celui d'un grand siège. Où sont les pairs, et qui autorise à les appeler ?",
+   "textes": [
+    "Hannah Arendt | La vie de l'esprit (1978)",
+    "Max Weber | Le savant et le politique (1919)"
+   ],
+   "citation_carnet": "",
+   "articles": [
+    {
+     "titre": "La solitude du dirigeant : habiter le deux-en-un",
+     "lien": "https://carnetdesinterstices.com/2026/05/09/la-solitude-du-dirigeant-habiter-le-deux-en-un/"
+    },
+    {
+     "titre": "Douter pour tenir debout",
+     "lien": "https://carnetdesinterstices.com/2026/05/03/douter-pour-tenir-debout/"
+    }
+   ],
+   "cadre": "Une décision qui engage la sécurité, ou qui dépasse votre délégation, se partage avec votre hiérarchie. Elle ne se porte pas seul.",
+   "trop_serre": "Le responsable décide sans exprimer de doute. Les risques qu'il pressent ne sont pas partagés.",
+   "vivant": "Un lieu de confrontation existe avant la décision, et la responsabilité reste claire.",
+   "trop_ouvert": "Le doute se diffuse partout. L'équipe ne sait plus quelle décision s'applique.",
+   "a_analyser_avec": "Votre hiérarchie, ou un pair, sans information nominative.",
+   "question_a_partager": "À qui puis-je dire que je doute ?",
+   "mots_recherche": [
+    "Ma solitude"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "Je porte tout seul",
+   "ici": "Dans le temps qui précède une décision importante, on est seul à devoir trancher, mais pas forcément seul à pouvoir réfléchir. L'interstice est cet espace entre la responsabilité, qui ne se partage pas, et la pensée, qui peut se partager.",
+   "fermer": [
+    [
+     "En ne disant pas ses doutes",
+     "Le responsable décide sans exprimer de doute. Les risques qu'il pressent ne sont pas partagés."
+    ],
+    [
+     "En les disant à tous",
+     "Le doute se diffuse partout. L'équipe ne sait plus quelle décision s'applique."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Max Weber",
+     "sociologue",
+     "Celui qui dirige doit répondre des conséquences de ce qu'il décide. Cela ne se délègue pas."
+    ],
+    [
+     "Hannah Arendt",
+     "philosophe",
+     "Il y a la solitude, où l'on dialogue avec soi pour penser, et l'isolement, où l'on n'a plus personne à qui parler."
+    ]
+   ],
+   "difficile": "Comment partager une réflexion sans partager la responsabilité ? Une décision qui engage la sécurité, ou qui dépasse votre délégation, se partage avec votre hiérarchie : elle ne se porte pas seul.",
+   "questions_emporter": [
+    "Avec qui ai-je pensé à voix haute avant ma dernière décision importante ?",
+    "Qu'est-ce que je ne dis à personne, et pourquoi ?",
+    "À quel signe saurai-je que ma solitude a changé de nature ?"
+   ],
+   "observer": [
+    "Le nombre de décisions importantes discutées avec quelqu'un avant d'être arrêtées.",
+    "Ce que vous gardez pour vous, et ce que cela vous coûte.",
+    "La personne à qui vous pouvez dire un doute sans qu'il soit retenu contre vous."
+   ],
+   "milieux_en_jeu": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "rendre-la-question",
+   "theme": "soi",
+   "titre": "Que fait-on de la question que l'on nous pose ?",
+   "pari": "Entre la question et la réponse, une équipe peut devenir capable.",
+   "contexte": "Dans un climat où l'erreur a un coût, on apprend à demander la permission. Là où elle s'examine, on apprend à proposer. L'attente de l'équipe répond parfois à ce climat, et non à une personne.",
+   "textes": [
+    "Jacques Rancière | Le maître ignorant (1987)",
+    "Mary Parker Follett | The Giving of Orders (1926)"
+   ],
+   "citation_carnet": "",
+   "articles": [
+    {
+     "titre": "Le pouvoir est-il du côté de celui qui pose la question ou de celui qui répond ?",
+     "lien": "https://carnetdesinterstices.com/2026/04/14/le-pouvoir-est-il-du-cote-de-celui-qui-pose-la-question-ou-de-celui-qui-repond/"
+    },
+    {
+     "titre": "Le pouvoir ne se partage pas",
+     "lien": "https://carnetdesinterstices.com/2026/10/11/le-pouvoir-ne-se-partage-pas/"
+    }
+   ],
+   "cadre": "Les décisions réservées à une fonction ou à une qualification ne se délèguent pas. Le périmètre de chacun se vérifie d'abord.",
+   "trop_serre": "Chaque décision remonte. L'équipe attend, même pour ce qui relève d'elle.",
+   "vivant": "Le périmètre de décision de l'équipe est défini, avec un compte rendu et un droit à l'alerte.",
+   "trop_ouvert": "L'équipe décide hors de tout cadre. Le responsable découvre les choix après coup.",
+   "a_analyser_avec": "L'équipe et l'encadrement de proximité.",
+   "question_a_partager": "Qu'ai-je fait la dernière fois que quelqu'un a décidé sans moi ?",
+   "mots_recherche": [
+    "Mon autorité"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "Ils attendent toujours que je décide",
+   "ici": "Entre la question que l'on vous pose et la réponse que vous donnez, il y a un silence. Il dure peu, mais c'est là que quelqu'un d'autre pourrait répondre.",
+   "fermer": [
+    [
+     "En répondant toujours le premier",
+     "L'équipe attend, même pour ce qui relève d'elle. Chaque décision remonte."
+    ],
+    [
+     "En renvoyant sans cadre",
+     "L'équipe décide hors de tout périmètre. Le responsable découvre les choix après coup."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Jacques Rancière",
+     "philosophe",
+     "À force d'expliquer, on persuade l'autre qu'il ne peut pas comprendre seul."
+    ],
+    [
+     "Mary Parker Follett",
+     "théoricienne du management",
+     "Plutôt que d'obéir à une personne, on peut obéir à la situation, que chacun peut lire."
+    ]
+   ],
+   "difficile": "Laisser quelqu'un répondre, c'est accepter une réponse qui ne sera pas la vôtre. Et certaines décisions sont réservées à une fonction ou à une qualification : elles ne se délèguent pas. Où passe la frontière ?",
+   "questions_emporter": [
+    "Qu'est-ce que mon équipe a appris à attendre de moi ?",
+    "Quelle réponse différente de la mienne puis-je accepter ?",
+    "Qu'est-ce qui, dans cette demande, relève vraiment de ma fonction ?"
+   ],
+   "observer": [
+    "La part des demandes accompagnées d'une proposition.",
+    "Ce qui se passe pendant votre silence, avant que vous répondiez.",
+    "Les décisions que l'équipe pourrait prendre, et que vous prenez encore."
+   ],
+   "milieux_en_jeu": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "ce-qui-change",
+   "theme": "soi",
+   "titre": "Peut-on être à la fois l'ancien collègue et le nouveau responsable ?",
+   "pari": "On ne choisit pas l'un contre l'autre : on apprend à être les deux.",
+   "contexte": "Dans une petite ville, l'ancien collègue est aussi un voisin. La distance ne s'arrête pas à la fin de la journée.",
+   "textes": [
+    "Erving Goffman | Encounters (1961)",
+    "Pierre Bourdieu | Ce que parler veut dire (1982)"
+   ],
+   "citation_carnet": "Devenir manager n'est peut-être pas apprendre à être celui qui sait.",
+   "articles": [
+    {
+     "titre": "Devenir manager : le choix que l'on croit faire et l'histoire qui nous façonne",
+     "lien": "https://carnetdesinterstices.com/2026/08/08/pourquoi-suis-je-manager/"
+    },
+    {
+     "titre": "Se définir pour s’oublier : rôle social et illusion de soi",
+     "lien": "https://carnetdesinterstices.com/2026/03/14/se-definir-pour-soublier-role-social-et-illusion-de-soi/"
+    }
+   ],
+   "cadre": "Évaluation, confidentialité et égalité de traitement suivent les mêmes règles pour tous, anciens collègues compris.",
+   "trop_serre": "Le rôle se réduit à l'application des règles. L'expérience commune est mise de côté.",
+   "vivant": "Le rôle est clair pour tous, et la connaissance du terrain nourrit la décision.",
+   "trop_ouvert": "Les règles varient selon l'histoire de chacun.",
+   "a_analyser_avec": "Votre hiérarchie et les ressources humaines.",
+   "question_a_partager": "Qu'est-ce que tout le monde a vu changer, et que je n'ai pas dit ?",
+   "mots_recherche": [
+    "Mon autorité"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "Je dirige mes anciens collègues",
+   "ici": "Dans la relation avec chaque ancien collègue, il y a un espace entre ce qui reste de l'équipe d'hier et ce que votre fonction impose aujourd'hui. Il n'a pas de date : il se redessine à chaque échange.",
+   "fermer": [
+    [
+     "En se retranchant dans la fonction",
+     "Le rôle se réduit à l'application des règles. L'expérience commune est mise de côté, et la relation se refroidit."
+    ],
+    [
+     "En cédant à l'histoire commune",
+     "Les règles varient selon l'histoire de chacun. Des différences de traitement, réelles ou perçues, apparaissent."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Pierre Bourdieu",
+     "sociologue",
+     "Une nomination est un acte qui trace une ligne, que l'on veuille ou non. Les autres la reconnaissent et s'y ajustent."
+    ],
+    [
+     "Erving Goffman",
+     "sociologue",
+     "On peut tenir un rôle sans s'y réduire. Il existe une distance au rôle, qui fait la personne."
+    ]
+   ],
+   "difficile": "Comment rester le même auprès de ceux qui vous ont connu, tout en tenant une place qui change leur rapport à vous ? L'évaluation, la confidentialité et l'égalité de traitement suivent les mêmes règles pour tous.",
+   "questions_emporter": [
+    "Qu'est-ce que j'ai cessé de faire depuis ma nomination, et que mon équipe regrette ?",
+    "Qu'est-ce que je me permets avec certains, que je ne me permets pas avec d'autres ?",
+    "Qui, dans l'équipe, a changé de regard sur moi, et pourquoi ?"
+   ],
+   "observer": [
+    "Les différences de traitement, réelles ou perçues, au sein de l'équipe.",
+    "La manière dont vos anciens collègues s'adressent à vous, devant les autres et en tête à tête.",
+    "Ce qu'ils attendent de vous qu'ils n'attendent pas d'un autre."
+   ],
+   "milieux_en_jeu": [
+    5,
+    1
+   ]
+  },
+  {
+   "id": "dou-vient",
+   "theme": "soi",
+   "titre": "Que fait celui qui se tient entre deux mondes ?",
+   "pari": "Entre la direction et le terrain, on voit des deux côtés : c'est une position avant d'être un inconfort.",
+   "contexte": "Le manager n'est pas entre deux blocs fixes. Proches, partenaires, autorités et territoire déplacent sans cesse la frontière où il se tient.",
+   "textes": [
+    "Crozier et Friedberg | L'acteur et le système (1977)",
+    "Michel Callon | Éléments pour une sociologie de la traduction (1986)"
+   ],
+   "citation_carnet": "Une frontière n'est pas seulement ce qui sépare deux mondes.",
+   "articles": [
+    {
+     "titre": "Ceux qui font les ponts entre les mondes",
+     "lien": "https://carnetdesinterstices.com/2026/11/14/ceux-qui-font-les-ponts-entre-les-mondes-2/"
+    },
+    {
+     "titre": "Les qualifications d’un manager : l’art de faire exister",
+     "lien": "https://carnetdesinterstices.com/2025/09/23/139/"
+    }
+   ],
+   "cadre": "Une alerte de sécurité remonte immédiatement, telle quelle, par le circuit prévu.",
+   "trop_serre": "Le manager transmet sans expliquer. Les difficultés d'application ne remontent pas.",
+   "vivant": "La décision est expliquée, et ses effets sur le terrain sont rapportés avec des faits.",
+   "trop_ouvert": "Le manager adapte le message à chaque interlocuteur. Direction et terrain n'ont plus la même information.",
+   "a_analyser_avec": "L'équipe et votre hiérarchie.",
+   "question_a_partager": "Qu'est-ce que j'adoucis, et pour protéger qui ?",
+   "mots_recherche": [
+    "Ma solitude"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "Je suis pris entre la direction et le terrain",
+   "ici": "Entre le message de la direction et la lecture du terrain, il y a un espace. Vous êtes l'endroit où l'un devient compréhensible pour l'autre.",
+   "fermer": [
+    [
+     "En transmettant sans expliquer",
+     "Le message passe tel quel. Les difficultés d'application ne remontent pas, et les deux côtés ne se comprennent plus."
+    ],
+    [
+     "En adaptant le message à chacun",
+     "Direction et terrain n'ont plus la même information. Chacun croit connaître la position de l'autre."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Michel Callon",
+     "sociologue",
+     "Traduire, c'est déplacer et transformer. Un message traduit n'est jamais tout à fait le même."
+    ],
+    [
+     "Crozier et Friedberg",
+     "sociologues des organisations",
+     "Celui qui se tient à la frontière de deux mondes possède un vrai pouvoir, même s'il se sent coincé."
+    ]
+   ],
+   "difficile": "Une traduction peut être fidèle ou utile, rarement les deux. Une alerte de sécurité remonte telle quelle, par le circuit prévu. Pour le reste, où se situe la bonne distance ?",
+   "questions_emporter": [
+    "Qu'est-ce que je vois depuis cette position, que personne ne voit de là où il est ?",
+    "Qu'est-ce que je modifie, en le transmettant, sans le dire ?",
+    "Qu'est-ce que chacun des deux côtés attend de moi, et est-ce compatible ?"
+   ],
+   "observer": [
+    "L'écart entre la formulation du terrain et celle qui est transmise.",
+    "Ce que chacun des deux côtés vous demande de dire à l'autre.",
+    "Ce que vous gardez pour vous, dans les deux sens."
+   ],
+   "milieux_en_jeu": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "tenir",
+   "theme": "soi",
+   "titre": "Sur quoi repose l'autorité, quand on la discute ?",
+   "pari": "L'autorité se vérifie après le désaccord, dans la façon de revenir vers l'autre.",
+   "contexte": "Une autorité admise ici sera jugée brutale ailleurs, et faible dans un troisième lieu. Qu'est-ce qui, du milieu, la reconnaît ou la défait ?",
+   "textes": [
+    "Hannah Arendt | Qu'est-ce que l'autorité ? (1961)",
+    "Max Weber | Économie et société (1921)"
+   ],
+   "citation_carnet": "L'autorité ne disparaît pas parce qu'on la déclare obsolète.",
+   "articles": [
+    {
+     "titre": "Que devient l'autorité dans un monde horizontal ?",
+     "lien": "https://carnetdesinterstices.com/2025/11/18/que-devient-lautorite-dans-un-monde-horizontal/"
+    },
+    {
+     "titre": "À la recherche de l’arkhè du management",
+     "lien": "https://carnetdesinterstices.com/2025/10/25/a-la-recherche-de-larkhe-du-management/"
+    }
+   ],
+   "cadre": "Une objection qui porte sur la sécurité s'examine avant toute décision.",
+   "trop_serre": "La décision ne se discute pas. Les alertes se font rares.",
+   "vivant": "L'objection a un temps et un lieu. Une fois prise, la décision s'applique.",
+   "trop_ouvert": "La décision reste ouverte en permanence. Son application varie d'une personne à l'autre.",
+   "a_analyser_avec": "L'équipe et l'encadrement de proximité.",
+   "question_a_partager": "Depuis quand personne ne m'a-t-il contredit ?",
+   "mots_recherche": [
+    "Des tensions",
+    "Mon autorité"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "On conteste mon autorité",
+   "ici": "Entre imposer et convaincre, il y a un espace. L'autorité s'y tient. Elle ne s'y gagne pas une fois pour toutes : elle se vérifie après chaque désaccord.",
+   "fermer": [
+    [
+     "En clôturant la discussion",
+     "La décision ne se discute pas. Les objections se taisent, et avec elles les alertes."
+    ],
+    [
+     "En la rouvrant sans cesse",
+     "La décision reste ouverte en permanence. Son application varie d'une personne à l'autre."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Max Weber",
+     "sociologue",
+     "On obéit à celui que l'on juge légitime. L'autorité repose sur une croyance partagée."
+    ],
+    [
+     "Hannah Arendt",
+     "philosophe",
+     "L'autorité n'est ni la force ni la persuasion. Elle se perd par la contrainte comme par la justification sans fin."
+    ]
+   ],
+   "difficile": "Peut-on entendre une objection sans lui donner un pouvoir de blocage ? Une objection qui porte sur la sécurité s'examine avant toute décision. Pour le reste, la décision se prend et s'explique.",
+   "questions_emporter": [
+    "Sur quoi repose, aujourd'hui, ce que mon équipe m'accorde ?",
+    "Qu'est-ce que l'objection m'apprend sur la décision ?",
+    "Comment est-ce que je reviens vers quelqu'un avec qui j'ai été en désaccord ?"
+   ],
+   "observer": [
+    "Le nombre d'objections exprimées en séance, comparé à celles formulées ensuite.",
+    "La manière dont une décision est reprise quelques jours plus tard.",
+    "La manière dont une décision est appliquée en votre absence."
+   ],
+   "milieux_en_jeu": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "erreur",
+   "theme": "soi",
+   "titre": "Combien de temps sépare se tromper et le dire ?",
+   "pari": "L'erreur apprend quelque chose à celui qui peut la dire.",
+   "contexte": "Dans un climat où l'on cherche un coupable, l'aveu coûte cher. Dans un autre, il ouvre une discussion. Le climat est une construction collective : qui contribue à l'installer, et qui peut le faire évoluer ?",
+   "textes": [
+    "Gaston Bachelard | La formation de l'esprit scientifique (1938)",
+    "Amy Edmondson | Psychological Safety and Learning Behavior (1999)"
+   ],
+   "citation_carnet": "Le manager n'est jamais seulement celui qui décide.",
+   "articles": [
+    {
+     "titre": "Devenir manager : le choix que l'on croit faire et l'histoire qui nous façonne",
+     "lien": "https://carnetdesinterstices.com/2026/08/08/pourquoi-suis-je-manager/"
+    },
+    {
+     "titre": "Faut-il échouer pour réussir ?",
+     "lien": "https://carnetdesinterstices.com/2025/09/25/faut-il-echouer-pour-reussir/"
+    }
+   ],
+   "cadre": "Un événement indésirable se déclare selon la procédure et dans les délais prévus. L'information de la personne concernée en fait partie.",
+   "trop_serre": "L'analyse cherche un responsable. Les déclarations diminuent.",
+   "vivant": "L'erreur est déclarée, analysée sans recherche de coupable, et la correction est suivie.",
+   "trop_ouvert": "L'erreur est relativisée. Elle n'est ni déclarée, ni corrigée.",
+   "a_analyser_avec": "Le référent qualité, l'équipe et votre hiérarchie.",
+   "question_a_partager": "Qu'arrive-t-il ici à celui qui dit : je me suis trompé ?",
+   "mots_recherche": [
+    "Mon autorité",
+    "Ma solitude"
+   ],
+   "revue": {
+    "date": "",
+    "motif": ""
+   },
+   "terrain": "J'ai pris une mauvaise décision",
+   "ici": "Entre le moment où vous constatez l'erreur et celui où vous la dites, il y a une durée. Plus elle est longue, moins l'équipe apprend, et c'est souvent le responsable qui en fixe la longueur.",
+   "fermer": [
+    [
+     "En cherchant un responsable",
+     "L'analyse porte sur la faute plutôt que sur les conditions. Les déclarations diminuent."
+    ],
+    [
+     "En relativisant",
+     "L'erreur est minimisée. Elle n'est ni déclarée, ni corrigée."
+    ]
+   ],
+   "chercheurs": [
+    [
+     "Gaston Bachelard",
+     "philosophe des sciences",
+     "On apprend en corrigeant ses erreurs. La connaissance avance par rectifications."
+    ],
+    [
+     "Amy Edmondson",
+     "chercheuse en management",
+     "Une équipe ne parle de ses erreurs que si elle se sent en sécurité pour le faire."
+    ]
+   ],
+   "difficile": "Dire son erreur expose, et ne pas la dire expose davantage. Mais l'événement indésirable se déclare selon la procédure et dans les délais, et la personne concernée est informée. L'interstice est ce qui précède la déclaration, jamais ce qui la remplace.",
+   "questions_emporter": [
+    "Qu'ai-je su, et quand, avant de le dire ?",
+    "Qu'est-ce que l'équipe a appris de la manière dont j'ai traité l'erreur ?",
+    "Qu'est-ce qui, dans mon équipe, rend l'erreur dicible, ou non ?"
+   ],
+   "observer": [
+    "Le délai entre le constat de l'erreur et son analyse collective.",
+    "Qui a été informé, dans quel ordre, et par qui.",
+    "Ce que l'équipe fait de ses propres erreurs, quand elles ne sont pas les vôtres."
+   ],
+   "milieux_en_jeu": [
+    4,
+    1
+   ]
+  }
+ ],
+ "milieux": [
+  {
+   "nom": "La rencontre",
+   "phrase": "Un échange ne commence jamais au premier mot.",
+   "texte": "L'horaire, la charge du jour et ce qui s'est passé juste avant y entrent aussi. Deux personnes se parlent, et tout le reste est déjà là."
+  },
+  {
+   "nom": "L'équipe",
+   "phrase": "Même seul à son poste, on travaille avec les autres.",
+   "texte": "Des habitudes, des accords tacites et une entraide se sont construits avec le temps. Ils orientent le travail autant que le planning."
+  },
+  {
+   "nom": "Le lieu",
+   "phrase": "Les murs participent au travail.",
+   "texte": "Une distance, un bruit, une porte qui ne ferme pas : le lieu favorise certains échanges et en empêche d'autres. La confidentialité dépend aussi de lui."
+  },
+  {
+   "nom": "L'histoire",
+   "phrase": "Une décision arrive toujours après d'autres.",
+   "texte": "Une réorganisation, un départ ou une promesse non tenue restent longtemps présents. Ceux qui arrivent ne les ont pas connus, et en rencontrent pourtant les effets."
+  },
+  {
+   "nom": "L'organisation",
+   "phrase": "Une règle protège, et elle façonne aussi le quotidien.",
+   "texte": "Les rôles, les outils et les circuits de décision assurent la sécurité. Ils fixent en même temps le rythme de chacun, et la place laissée à la personne accompagnée."
+  },
+  {
+   "nom": "Le territoire",
+   "phrase": "Une équipe dépend de ce qui se passe hors de ses murs.",
+   "texte": "Les proches, les partenaires, l'emploi et les transports pèsent sur ses possibilités. Un poste vacant ou un partenaire éloigné change le travail de tous."
+  },
+  {
+   "nom": "L'époque",
+   "phrase": "Notre manière d'accompagner dit le prix que nous donnons à une vie.",
+   "texte": "Les lois, les moyens et le regard porté sur la fragilité viennent de la société. Chaque équipe les reçoit, et y répond par sa façon de travailler."
+  }
+ ]
+}</script>
+
+<script>
+{
+const $=i=>document.getElementById(i),U='https://carnetdesinterstices.com/';
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const NX=4,NY=3,W=600/NX,HH=450/NY;let h='';
+for(let i=0;i<NX*NY;i++)h+='<rect class="b"/>';
+$('field').innerHTML=h+'<circle class="d"/>';
+const rs=[...$('field').querySelectorAll('rect')],dot=$('field').querySelector('circle');
+const says=["Tout est tenu. Plus rien ne passe.","Il reste de la place. Quelque chose circule.","Tout est ouvert. Plus personne ne tient."];
+let live=true;
+const layout=()=>{const v=+$('gap').value,g=v*.85,w=W-g,k=HH-g;live=v>=9;
+rs.forEach((r,i)=>{r.setAttribute('x',i%NX*W+g/2);r.setAttribute('y',Math.floor(i/NX)*HH+g/2);r.setAttribute('width',w);r.setAttribute('height',k)});
+dot.setAttribute('r',live?Math.min(20,g*.47):0);dot.style.opacity=v>62?Math.max(.18,1-(v-62)/40):1;
+const s=says[v<9?0:v<=62?1:2];if($('say').textContent!==s)$('say').textContent=s;$('gap').setAttribute('aria-valuetext',s+' ('+v+' sur 100)')};
+$('gap').addEventListener('input',layout);layout();
+let pos=[2,1],q=[],fr=[2,1],tg=null,t0=0,dur=1,lastP='',lastD=-1;
+const rad=()=>Math.max(+dot.getAttribute('r')||0,9);
+const place=(x,y)=>{const r=rad()+2;dot.setAttribute('cx',Math.min(600-r,Math.max(r,x*W)));dot.setAttribute('cy',Math.min(450-r,Math.max(r,y*HH)))};place(...pos);
+const pick=a=>a[Math.floor(Math.random()*a.length)],seenE={},seenC={};
+const least=(arr,m)=>{const sc=a=>(m[a.k]||0)+Math.random()*.9;return arr.slice().sort((p,q2)=>sc(p)-sc(q2))[0]};
+const plan=()=>{let x=Math.min(3,Math.max(1,Math.round(pos[0]))),y=Math.min(2,Math.max(1,Math.round(pos[1])));const m=rad()+3;
+const walk=(tx,ty)=>{if(y!==ty){q.push([x,ty]);y=ty}if(x!==tx){q.push([tx,y]);x=tx}};
+const ext=(M,N)=>{q.push(M,N)};
+const ends=[];[1,2].forEach(yy=>{ends.push({k:'L'+yy,go:()=>{walk(1,yy);ext([m/W,yy],[1,yy])}});ends.push({k:'R'+yy,go:()=>{walk(3,yy);ext([4-m/W,yy],[3,yy])}})});
+[1,2,3].forEach(xx=>{ends.push({k:'T'+xx,go:()=>{walk(xx,1);ext([xx,m/HH],[xx,1])}});ends.push({k:'B'+xx,go:()=>{walk(xx,2);ext([xx,3-m/HH],[xx,2])}})});
+const P2=pick(['tour','tour','tour','tour','rot','rot','cross'].filter(p=>p!==lastP));lastP=P2;
+if(P2==='tour'){const n=2+Math.floor(Math.random()*2),used=[];for(let i=0;i<n;i++){const e=least(ends.filter(z=>!used.includes(z.k)),seenE);used.push(e.k);seenE[e.k]=(seenE[e.k]||0)+1;e.go()}}
+else if(P2==='rot'){const cs=[{k:'a',c:[1,1]},{k:'b',c:[2,1]}],c=least(cs,seenC);seenC[c.k]=(seenC[c.k]||0)+1;const [ca,cb]=c.c,ring=[[ca,cb],[ca+1,cb],[ca+1,cb+1],[ca,cb+1]];walk(ca,cb);const dir=Math.random()<.5?1:-1,turns=1+Math.floor(Math.random()*2);for(let k=1;k<=4*turns;k++)q.push(ring[(dir*k+40)%4])}
+else{const hor=Math.random()<.5,e=least(ends.filter(z=>hor?/^[LR]/.test(z.k):/^[TB]/.test(z.k)),seenE);seenE[e.k]=(seenE[e.k]||0)+1;const v=+e.k[1];if(hor){walk(1,v);q.push([m/W,v],[4-m/W,v],[3,v])}else{walk(v,1);q.push([v,m/HH],[v,3-m/HH],[v,2])}}};
+const ease=e=>e*e*(3-2*e);
+let paused=still,clock=0,last=null;
+const move=T=>{if(last!==null&&!paused)clock+=T-last;last=T;const t=clock;
+if(!tg||t-t0>=dur){if(tg)pos=tg;if(!q.length)plan();fr=pos;tg=q.shift();
+const far=Math.hypot((tg[0]-fr[0])*W,(tg[1]-fr[1])*HH),edge=tg[0]<.1||tg[0]>3.9||tg[1]<.1||tg[1]>2.9||fr[0]<.1||fr[0]>3.9||fr[1]<.1||fr[1]>2.9;
+t0=t+(edge&&Math.random()<.6?120+Math.random()*320:0);dur=Math.max(380,far*(edge?7+Math.random()*7:8+Math.random()*9))}
+const e=ease(Math.max(0,Math.min(1,(t-t0)/dur)));place(fr[0]+(tg[0]-fr[0])*e,fr[1]+(tg[1]-fr[1])*e);requestAnimationFrame(move)};
+if(!still)requestAnimationFrame(move);
+
+const DATA=JSON.parse($('contenu').textContent),P=DATA.questions,TM=DATA.themes,LY=DATA.milieux;
+const D={"dire-le-fait":"<rect class=\"b\" x=\"42\" y=\"20\" width=\"60\" height=\"60\"/><circle class=\"d\" cx=\"120\" cy=\"30\" r=\"10\"/>","messages":"<rect class=\"b\" x=\"22\" y=\"24\" width=\"40\" height=\"52\"/><rect class=\"b\" x=\"98\" y=\"24\" width=\"40\" height=\"52\"/><rect class=\"m\" x=\"74\" y=\"10\" width=\"12\" height=\"80\"/>","je-sais-jignore":"<path class=\"b\" d=\"M46 14h68v72h-68zM80 34a16 16 0 1 0 .01 0z\"/>","peur":"<path class=\"b\" d=\"M36 16L112 50L36 84z\"/><circle class=\"d\" cx=\"62\" cy=\"50\" r=\"11\"/>","rester":"<rect class=\"b\" x=\"44\" y=\"20\" width=\"32\" height=\"64\"/><path class=\"d\" d=\"M82 84v-32a16 16 0 0 1 32 0v32z\"/>","nouveau":"<rect class=\"b\" x=\"16\" y=\"20\" width=\"28\" height=\"60\"/><rect class=\"b\" x=\"48\" y=\"20\" width=\"28\" height=\"60\"/><rect class=\"b\" x=\"116\" y=\"20\" width=\"28\" height=\"60\"/><circle class=\"d\" cx=\"96\" cy=\"50\" r=\"10\"/>","cinq-minutes":"<rect class=\"b\" x=\"18\" y=\"20\" width=\"11\" height=\"60\"/><rect class=\"b\" x=\"32\" y=\"20\" width=\"11\" height=\"60\"/><rect class=\"b\" x=\"46\" y=\"20\" width=\"11\" height=\"60\"/><rect class=\"b\" x=\"60\" y=\"20\" width=\"11\" height=\"60\"/><rect class=\"b\" x=\"102\" y=\"20\" width=\"11\" height=\"60\"/><rect class=\"b\" x=\"116\" y=\"20\" width=\"11\" height=\"60\"/><rect class=\"b\" x=\"130\" y=\"20\" width=\"11\" height=\"60\"/><circle class=\"d\" cx=\"86\" cy=\"50\" r=\"9\"/>","laisser-dire-non":"<path class=\"b\" d=\"M38 14h84v72h-22v-44h-40v44h-22z\"/><circle class=\"d\" cx=\"80\" cy=\"70\" r=\"9\"/>","rouvrir":"<circle class=\"k\" cx=\"80\" cy=\"50\" r=\"32\"/><circle class=\"d\" cx=\"80\" cy=\"18\" r=\"9\"/>","sortir":"<path class=\"b\" d=\"M20 50a70 46 0 0 1 120 0a70 46 0 0 1 -120 0z\"/><circle class=\"pa\" cx=\"80\" cy=\"50\" r=\"14\"/><circle class=\"d\" cx=\"80\" cy=\"50\" r=\"7\"/>","presenter":"<rect class=\"b\" x=\"26\" y=\"22\" width=\"46\" height=\"7\"/><rect class=\"b\" x=\"26\" y=\"37\" width=\"46\" height=\"7\"/><rect class=\"b\" x=\"26\" y=\"52\" width=\"46\" height=\"7\"/><rect class=\"b\" x=\"26\" y=\"67\" width=\"46\" height=\"7\"/><circle class=\"d\" cx=\"112\" cy=\"48\" r=\"20\"/>","urgence":"<path class=\"b\" d=\"M14 84L27 30L40 84z\"/><path class=\"b\" d=\"M44 84L57 18L70 84z\"/><path class=\"b\" d=\"M74 84L87 36L100 84z\"/><circle class=\"d\" cx=\"128\" cy=\"74\" r=\"9\"/>","ce-qui-empeche":"<rect class=\"b\" x=\"40\" y=\"14\" width=\"80\" height=\"32\"/><rect class=\"b\" x=\"56\" y=\"54\" width=\"80\" height=\"32\"/>","ne-pas-faire":"<rect class=\"b\" x=\"46\" y=\"62\" width=\"68\" height=\"22\"/><rect class=\"b\" x=\"46\" y=\"36\" width=\"68\" height=\"22\"/><rect class=\"k\" x=\"47\" y=\"11\" width=\"66\" height=\"20\"/>","ce-que-protege":"<path class=\"b\" d=\"M40 14h26v46h54v26h-80z\"/><circle class=\"d\" cx=\"90\" cy=\"38\" r=\"12\"/>","raconter":"<rect class=\"b\" x=\"30\" y=\"58\" width=\"18\" height=\"28\"/><rect class=\"b\" x=\"54\" y=\"42\" width=\"18\" height=\"44\"/><rect class=\"b\" x=\"78\" y=\"24\" width=\"18\" height=\"62\"/><circle class=\"d\" cx=\"120\" cy=\"26\" r=\"11\"/>","et-elle":"<rect class=\"b\" x=\"16\" y=\"14\" width=\"46\" height=\"34\"/><rect class=\"b\" x=\"98\" y=\"14\" width=\"46\" height=\"34\"/><rect class=\"b\" x=\"57\" y=\"62\" width=\"46\" height=\"26\"/><circle class=\"d\" cx=\"80\" cy=\"40\" r=\"8\"/>","refus":"<path class=\"b\" d=\"M20 14h120v72h-120zM34 28v44h92v-44z\" fill-rule=\"evenodd\"/><circle class=\"d\" cx=\"140\" cy=\"50\" r=\"13\"/>","un-pair":"<rect class=\"m\" x=\"70\" y=\"46\" width=\"20\" height=\"40\"/>","rendre-la-question":"<path class=\"b\" d=\"M66 14a36 36 0 0 0 0 72z\"/><path class=\"b\" d=\"M94 14a36 36 0 0 1 0 72z\"/><circle class=\"d\" cx=\"80\" cy=\"50\" r=\"8\"/>","ce-qui-change":"<rect class=\"b\" x=\"20\" y=\"56\" width=\"24\" height=\"28\"/><rect class=\"b\" x=\"52\" y=\"56\" width=\"24\" height=\"28\"/><rect class=\"m\" x=\"84\" y=\"24\" width=\"24\" height=\"28\"/><rect class=\"b\" x=\"116\" y=\"56\" width=\"24\" height=\"28\"/>","dou-vient":"<rect class=\"b\" x=\"20\" y=\"10\" width=\"120\" height=\"32\"/><rect class=\"b\" x=\"20\" y=\"58\" width=\"120\" height=\"32\"/><circle class=\"d\" cx=\"80\" cy=\"50\" r=\"7\"/>","tenir":"<rect class=\"b\" x=\"38\" y=\"24\" width=\"84\" height=\"24\"/><path class=\"m\" d=\"M80 48l18 36h-36z\"/>","erreur":"<rect class=\"b\" x=\"24\" y=\"20\" width=\"18\" height=\"60\"/><rect class=\"b\" x=\"48\" y=\"20\" width=\"18\" height=\"60\"/><rect class=\"b\" x=\"96\" y=\"20\" width=\"18\" height=\"60\"/><rect class=\"b\" x=\"120\" y=\"20\" width=\"18\" height=\"60\"/><path class=\"b\" d=\"M70 24l18-5l12 58l-18 5z\" style=\"fill:var(--ink)\"/>"};
+const DEF='<rect class="b" x="30" y="20" width="36" height="60"/><rect class="b" x="94" y="20" width="36" height="60"/><circle class="d" cx="80" cy="50" r="9"/>';
+const G=P.map(p=>D[p.id]||DEF),tn=i=>TM.find(t=>t.id===P[i].theme).nom;
+const mois=d=>{const m=/^(\d{4})-(\d{2})/.exec(d||'');return m?new Date(+m[1],m[2]-1,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'}):''};
+$('ring').innerHTML='<svg viewBox="0 0 320 240" aria-hidden="true">'+[6,5,4,3,2,1,0].map(i=>{const w=60+i*42,h=46+i*31;return `<rect data-i="${i}" x="${160-w/2}" y="${120-h/2}" width="${w}" height="${h}"/>`}).join('')+'<circle cx="160" cy="120" r="10"/></svg>';
+$('lay').innerHTML=LY.map((x,i)=>`<button data-i="${i}" aria-pressed="false">${x.nom}</button>`).join('');
+const lay=i=>{$('ring').querySelectorAll('rect').forEach(r=>r.classList.toggle('on',+r.dataset.i===i));[...$('lay').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('lt').innerHTML=`<h3>${LY[i].nom}</h3><p class="ph">${LY[i].phrase}</p><p>${LY[i].texte}</p>`};
+$('ring').onclick=$('lay').onclick=e=>{const b=e.target.closest('[data-i]');if(b)lay(+b.dataset.i)};lay(3);
+const svg=t=>`<svg viewBox="0 0 160 100" aria-hidden="true">${t}</svg>`,all=P.map((_,i)=>i);
+let cur=[],n=0;
+const press=b=>document.querySelectorAll('.pls [aria-pressed]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+const list=(ids,t,b,y)=>{cur=ids;press(b);$('rt').textContent=t;$('th1').textContent=y?y.intro:'';$('th2').textContent=y?y.question:'';$('gr').innerHTML=ids.map(i=>`<button data-i="${i}">${svg(G[i])}<span><b>${P[i].terrain}</b><span>${P[i].titre}</span></span></button>`).join('')};
+$('fa').innerHTML=TM.map((x,i)=>`<button data-i="${i}" aria-pressed="false">${x.nom}</button>`).join('');
+const fam=i=>{$('find').value='';list(all.filter(k=>P[k].theme===TM[i].id),TM[i].nom,$('fa').children[i],TM[i])};
+const down=()=>$('rt').parentNode.scrollIntoView({behavior:still?'auto':'smooth'});
+$('fa').onclick=e=>{const b=e.target.closest('button');if(b)fam(+b.dataset.i)};
+const nz=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/’/g,"'");
+$('find').oninput=()=>{const w=nz($('find').value.trim());if(!w)return fam(0);
+const r=all.filter(i=>{const {id,theme,textes,citation_carnet,articles,revue,...p}=P[i];return nz([...Object.values(p).flat(),tn(i)].join(' ')).includes(w)});
+list(r,r.length?r.length+(r.length>1?' questions trouvées':' question trouvée'):'Aucune question pour ce mot',null)};
+const tab=k=>{$('p1').hidden=k!==1;$('p2').hidden=k!==2;$('t1').setAttribute('aria-pressed',k===1);$('t2').setAttribute('aria-pressed',k===2)};
+const top2=()=>{const d=$('dlg');d.scrollTo({top:0,behavior:'auto'})};$('t1').onclick=()=>{tab(1);top2()};$('t2').onclick=()=>{tab(2);top2()};$('go2').onclick=()=>{tab(2);top2();$('t2').focus({preventScroll:true})};
+const mark=h=>{try{history.replaceState(null,'','#'+h)}catch(e){}};
+const CH={w0:'pari',ici:'ici',df:'difficile',cx:'contexte',m0:'cadre',m2:'a_analyser_avec',e0:'trop_serre',e1:'vivant',e2:'trop_ouvert',s3:'question_a_partager',dn:'titre'};
+$('esv').innerHTML='<svg viewBox="0 0 200 150" aria-hidden="true">'+[6,5,4,3,2,1,0].map(i=>{const w=26+i*26,h=18+i*19;return `<rect data-i="${i}" x="${100-w/2}" y="${75-h/2}" width="${w}" height="${h}" rx="3"/>`}).join('')+'<circle cx="100" cy="75" r="5"/></svg>';
+$('eleg').innerHTML=LY.map(m=>`<li>${m.nom}</li>`).join('');
+const show=i=>{const was=$('dlg').open;n=i;const p=P[i];$('draw').innerHTML=svg(G[i]);$('fam').textContent=tn(i);const cap=x=>x.replace(/^(\W*)(\w)/u,(m,a,b)=>a+b.toUpperCase());for(const k in CH)$(k).textContent=cap(p[CH[k]]);
+$('tr').textContent='Sur le terrain\u00a0: «\u00a0'+p.terrain+'\u00a0»';[0,1].forEach(k=>{$('f'+k+'n').textContent=p.fermer[k][0];$('f'+k+'t').textContent=p.fermer[k][1]});{const [a,b]=p.milieux_en_jeu;[...$('esv').querySelectorAll('rect')].forEach(r=>{const i=+r.dataset.i;r.classList.toggle('on',i===a);r.classList.toggle('on2',i===b)});[...$('eleg').children].forEach((li,i)=>{li.classList.toggle('on',i===a);li.classList.toggle('on2',i===b)});
+$('emi').innerHTML=[a,b].map(i=>`<div><b>${LY[i].nom}</b><p>${LY[i].phrase}</p></div>`).join('');}
+$('ch').innerHTML=p.chercheurs.map(c=>`<li><b>${c[0]}</b><i>${c[1]}</i><p>${c[2]}</p></li>`).join('');$('qe').innerHTML=p.questions_emporter.map(x=>`<li>${x}</li>`).join('');$('ob').innerHTML=p.observer.map(x=>`<li>${x}</li>`).join('');
+$('ci').textContent=p.citation_carnet&&`« ${p.citation_carnet} »`;$('ci').hidden=!p.citation_carnet;tab(1);
+$('da').innerHTML=p.articles.map(a=>`<a href="${a.lien}">${a.titre}</a>`).join('<br>');$('da').parentNode.hidden=!p.articles.length&&!p.citation_carnet;
+const m=mois(p.revue.date);$('rv').hidden=!m;$('rv').textContent=m&&`Question revue en ${m}${p.revue.motif?', '+p.revue.motif:''}.`;
+$('cpm').textContent='';$('cpt').hidden=true;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;if(was&&!still){$('dlg').classList.remove('sw');void $('dlg').offsetWidth;$('dlg').classList.add('sw')}mark(p.id)};
+$('gr').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+$('any').onclick=()=>{let i;do i=Math.random()*P.length|0;while(i===n);cur=all;show(i)};
+$('next').onclick=()=>show(cur[(cur.indexOf(n)+1)%cur.length]);
+const prevQ=()=>show(cur[(cur.indexOf(n)-1+cur.length)%cur.length]);
+{let sx=0,sy=0,st=false;const d=$('dlg');d.addEventListener('touchstart',e=>{st=!e.target.closest('input,textarea,summary,a,button');sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+d.addEventListener('touchend',e=>{if(!st)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*1.8)(dx<0?$('next').click():prevQ())},{passive:true})}
+$('lm').onclick=e=>{e.preventDefault();$('dlg').close();setTimeout(()=>$('milieu').scrollIntoView({behavior:'smooth'}),60)};
+$('close').onclick=()=>$('dlg').close();
+$('copy').onclick=async()=>{const p=P[n],t=`${p.titre}\n\nLe pari : ${p.pari}\n\nUne question à partager : ${p.question_a_partager}\n\nPour aller plus loin : ${U}atelier/#${p.id}`;
+try{await navigator.clipboard.writeText(t);$('cpt').hidden=true;$('cpm').textContent='Copié. Vous pouvez le coller dans un message ou un ordre du jour.'}
+catch(e){$('cpt').value=t;$('cpt').hidden=false;$('cpt').select();$('cpm').textContent='Copie automatique impossible ici : sélectionnez le texte ci-dessous et copiez-le.'}};
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('dlg').addEventListener('close',()=>mark('gestes'));
+fam(0);
+const byHash=()=>{const i=P.findIndex(p=>'#'+p.id===location.hash);if(i>=0){fam(TM.findIndex(t=>t.id===P[i].theme));show(i)}};
+if(mois(DATA.cadres_relus)){$('cr').textContent=`Cadres de sécurité relus en ${mois(DATA.cadres_relus)}.`;$('cr').hidden=false}
+addEventListener('hashchange',byHash);byHash();
+}
+</script></body></html>
