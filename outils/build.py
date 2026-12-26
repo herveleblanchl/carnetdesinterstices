@@ -568,7 +568,7 @@ def mosaic(posts, base=""):
             f'<img style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block" src="{E(img_src(ex["src"], base))}" alt="{E(ex["alt"])}" loading="lazy">'
             f'<span class="mo-c">{E(short(p["title"], 40 if w <= 110 else 70))}</span></a>')
         k += 1
-    return '<div class="mosaic" style="position:relative;width:100%;aspect-ratio:440/520" role="group" aria-label="Les œuvres des derniers articles">' + "".join(tiles) + '<svg class="mo-dot" viewBox="0 0 440 520" aria-hidden="true" focusable="false"><circle cx="208" cy="248" r="7.5"/></svg></div>'
+    return '<div class="mosaic" style="position:relative;width:100%;aspect-ratio:440/520" role="group" aria-label="Les œuvres des derniers articles">' + "".join(tiles) + "</div>"
 
 
 def build(posts, pages, out, root=None):
@@ -847,7 +847,6 @@ a{color:var(--accent)}a:hover{color:var(--ink)}
 .mo:hover .mo-c,.mo:focus-visible .mo-c{opacity:1}
 .mo:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .mosaic{container-type:inline-size}
-.mo-dot{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:hidden}.mo-dot circle{fill:var(--accent)}
 .mo-s .mo-c{padding:14px 5px 5px;font-size:9.5px;font-size:2.35cqw;line-height:1.18;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
 .mo-n .mo-c{font-size:11px;padding:18px 8px 7px}
 @media(max-width:700px){.mo-c{display:none}}
@@ -1048,32 +1047,6 @@ var m=location.search.match(/[?&]q=([^&]+)/);
 if(m){q.value=decodeURIComponent(m[1].replace(/\+/g,' '));}
 run();
 if(location.hash==='#recherche'){q.focus();}
-})();
-
-(function(){
-var svg=document.querySelector('.mo-dot');if(!svg)return;
-var dot=svg.querySelector('circle'),R=7.5,I=R+1;
-var N={A:[208,I],B:[208,158],C:[208,248],D:[328,158],E:[328,248],F:[440-I,158],G:[I,248],H:[440-I,248],I:[128,248],J:[128,384],K:[128,520-I],L:[294,384],M:[440-I,384],N:[294,520-I]};
-var E=[['A','B'],['B','C'],['B','D'],['D','F'],['D','E'],['G','I'],['I','C'],['C','E'],['E','H'],['I','J'],['J','K'],['J','L'],['L','M'],['L','N']];
-var adj={};E.forEach(function(e){(adj[e[0]]=adj[e[0]]||[]).push(e[1]);(adj[e[1]]=adj[e[1]]||[]).push(e[0])});
-var ENDS=['A','F','G','H','K','M','N'],seen={};
-var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function put(p){dot.setAttribute('cx',p[0]);dot.setAttribute('cy',p[1])}
-put(N.C);if(still)return;
-function path(a,b){var prev={},q=[a],i=0;prev[a]=null;while(i<q.length){var u=q[i++];if(u===b)break;adj[u].forEach(function(v){if(!(v in prev)){prev[v]=u;q.push(v)}})}var r=[],c=b;while(c!==null){r.unshift(c);c=prev[c]}return r}
-function pick(a){return a[Math.floor(Math.random()*a.length)]}
-var cur='C',lastP='',wp=[];
-function plan(){var pats=['tour','tour','tour','rot','cross'].filter(function(p){return p!==lastP}),p=pick(pats);lastP=p;
- if(p==='tour'){var n=1+Math.floor(Math.random()*2);for(var k=0;k<n;k++){var e=ENDS.slice().sort(function(a,b){return (seen[a]||0)+Math.random()*.9-((seen[b]||0)+Math.random()*.9)})[0];if(e===cur)e=pick(ENDS.filter(function(x){return x!==cur}));seen[e]=(seen[e]||0)+1;var pa=path(cur,e);pa.shift();pa.forEach(function(x){wp.push(x)});cur=e;var back=adj[e][0];wp.push(back);cur=back}}
- else if(p==='rot'){var pa=path(cur,'B');pa.shift();pa.forEach(function(x){wp.push(x)});var ring=['B','D','E','C'],d=Math.random()<.5?1:-1,t=1+Math.floor(Math.random()*2);for(var k=1;k<=4*t;k++)wp.push(ring[(d*k+40)%4]);cur=ring[(d*4*t+40)%4]}
- else{var pr=pick([['G','H'],['H','G'],['M','G'],['K','A'],['N','F'],['A','K']]);var pa=path(cur,pr[0]);pa.shift();pa.forEach(function(x){wp.push(x)});var pb=path(pr[0],pr[1]);pb.shift();pb.forEach(function(x){wp.push(x)});cur=pr[1];var bk=adj[cur][0];wp.push(bk);cur=bk}}
-var from=N.C,to=null,t0=0,dur=1,clock=0,last=null;
-function ease(e){return e*e*(3-2*e)}
-function step(T){if(last!==null)clock+=Math.min(T-last,100);last=T;var t=clock;
- if(!to||t-t0>=dur){if(to)from=to;if(!wp.length)plan();var id=wp.shift();to=N[id];var edge=ENDS.indexOf(id)>=0||ENDS.some(function(z){return N[z]===from});
-  var dist=Math.hypot(to[0]-from[0],to[1]-from[1]);t0=t+(edge&&Math.random()<.6?120+Math.random()*300:0);dur=Math.max(380,dist*(8+Math.random()*8))}
- var e=ease(Math.max(0,Math.min(1,(t-t0)/dur)));put([from[0]+(to[0]-from[0])*e,from[1]+(to[1]-from[1])*e]);requestAnimationFrame(step)}
-requestAnimationFrame(step);
 })();
 """
 
